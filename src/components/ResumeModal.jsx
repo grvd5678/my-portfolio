@@ -22,8 +22,8 @@ const ResumeModal = ({ isOpen, onClose }) => {
           <h3 className="text-xl font-bold">Resume Preview</h3>
           <div className="flex gap-2">
             <a
-              href="/Gourav_Das_Resume_SoftwareDev.pdf"
-              download="Gourav_Das_Resume_SoftwareDev.pdf"
+              href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+              download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
               className="flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded-lg transition-colors text-xs font-semibold"
             >
               <Download size={16} /> Download
@@ -39,7 +39,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
         </div>
         <div className="w-full h-[calc(100%-4rem)] overflow-auto">
           <iframe
-            src="/Gourav_Das_Resume_SoftwareDev.pdf"
+            src="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
             className="w-full h-full"
             title="Resume Preview"
           />

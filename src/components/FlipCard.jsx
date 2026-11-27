@@ -105,7 +105,7 @@ const FlipCard = () => {
           <div className="pt-2 border-t border-white/10 space-y-2">
             <div className="flex items-center gap-2">
               <a
-                href="/Gourav_Das_Resume_SoftwareDev.pdf"
+                href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
@@ -114,8 +114,8 @@ const FlipCard = () => {
                 <ExternalLink size={13} /> View Resume (PDF)
               </a>
               <a
-                href="/Gourav_Das_Resume_SoftwareDev.pdf"
-                download="Gourav_Das_Resume_SoftwareDev.pdf"
+                href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+                download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
                 onClick={(e) => e.stopPropagation()}
                 title="Download Resume PDF"
                 className="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-gray-200 hover:text-white transition-all hover:scale-105"

@@ -60,7 +60,7 @@ const Hero = ({ onNavigateSlide }) => {
       {/* Direct Resume Access Bar */}
       <div className="flex flex-wrap justify-center items-center gap-2.5 mb-7">
         <a
-          href="/Gourav_Das_Resume_SoftwareDev.pdf"
+          href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition-all hover:scale-105 shadow-md shadow-cyan-950/30"
@@ -68,8 +68,8 @@ const Hero = ({ onNavigateSlide }) => {
           View Full Resume (PDF)
         </a>
         <a
-          href="/Gourav_Das_Resume_SoftwareDev.pdf"
-          download="Gourav_Das_Resume_SoftwareDev.pdf"
+          href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+          download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
           className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold transition-all hover:scale-105 shadow-md shadow-purple-950/30"
         >
           Download PDF

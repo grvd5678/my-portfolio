@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, FileText } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const navItems = [
   { label: 'Home', slideIndex: 0 },
@@ -53,17 +53,6 @@ const Navbar = ({ currentSlide = 0, onSelectSlide }) => {
               </button>
             );
           })}
-
-          {/* Resume Direct Link */}
-          <a
-            href="/Gourav_Das_Resume_SoftwareDev.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500/20 to-cyan-500/20 hover:from-purple-500/30 hover:to-cyan-500/30 text-white border border-purple-500/40 text-xs font-semibold transition-all hover:scale-105 shadow-md shadow-purple-950/30"
-          >
-            <FileText size={12} className="text-cyan-400" />
-            <span>Resume (PDF)</span>
-          </a>
 
           {/* Social Icons on Navbar */}
           <div className="flex items-center gap-2.5 pl-3 border-l border-white/10">
@@ -122,22 +111,6 @@ const Navbar = ({ currentSlide = 0, onSelectSlide }) => {
               </button>
             );
           })}
-
-          {/* Mobile Resume Section */}
-          <div className="pt-2 border-t border-white/10 px-2 space-y-1.5">
-            <a
-              href="/Gourav_Das_Resume_SoftwareDev.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between py-2 px-3 rounded-lg text-xs text-white bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-500/30 font-semibold"
-            >
-              <span className="flex items-center gap-2">
-                <FileText size={13} className="text-cyan-400" />
-                <span>Software Engineer Resume</span>
-              </span>
-              <span className="text-[10px] font-mono text-cyan-300">PDF</span>
-            </a>
-          </div>
 
           <div className="flex gap-4 pt-3 border-t border-white/10 px-3 text-xs">
             <a href="https://github.com/grvd5678" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white">
