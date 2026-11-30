@@ -20,10 +20,10 @@ const Hero = ({ onNavigateSlide }) => {
   );
 
   const metrics = [
+    { target: 1000, decimals: 0, suffix: "/1000", label: "AWS CCP Perfect Score" },
+    { target: 3, decimals: 0, suffix: " PRs", label: "Merged Open Source" },
     { target: 40, decimals: 0, suffix: "+", label: "RESTful Endpoints" },
     { target: 1, decimals: 0, suffix: "ms", label: "Graph Query Latency" },
-    { target: 100, decimals: 0, suffix: "/100", label: "Lighthouse Performance" },
-    { target: 5, decimals: 0, suffix: "+", label: "Certifications & Hackathons" },
   ];
 
   return (
@@ -35,7 +35,7 @@ const Hero = ({ onNavigateSlide }) => {
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
         </span>
         <span className="text-xs font-semibold text-gray-200 tracking-wide">
-          Open to Work • Full-Stack Software Engineer • SDE
+          Open to Immediate Relocation • Bengaluru, Noida, Mumbai
         </span>
         <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-purple-300 font-medium pl-2 border-l border-white/10">
           <MapPin size={11} className="text-purple-400" /> Kolkata, IN
@@ -54,7 +54,7 @@ const Hero = ({ onNavigateSlide }) => {
 
       {/* Hero Bio */}
       <p className="text-sm sm:text-base md:text-lg text-gray-300 mb-6 max-w-2xl mx-auto leading-relaxed font-normal">
-        Full-Stack Software Developer specializing in Next.js 16, React 19, and the MERN stack with hands-on experience building distributed cloud systems, real-time collaboration engines, and enterprise SaaS platforms.
+        Full-Stack Software Engineer specializing in Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI, Django), with hands-on experience architecting distributed cloud apps, real-time WebSocket engines, and multi-tenant SaaS platforms.
       </p>
 
       {/* Direct Resume Access Bar */}

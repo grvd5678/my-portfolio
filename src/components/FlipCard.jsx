@@ -52,7 +52,7 @@ const FlipCard = () => {
               Full-Stack Software Engineer • SDE
             </p>
             <p className="text-[11px] text-amber-300 font-mono mt-0.5">
-              AWS Certified Cloud Practitioner
+              AWS Certified (1000/1000) • 3 OSS PRs
             </p>
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-mono text-gray-400 group-hover:text-cyan-300 transition-colors">
               <RefreshCw size={12} className="animate-spin-slow" /> Click or tap to flip card
@@ -67,7 +67,7 @@ const FlipCard = () => {
               <div>
                 <h4 className="text-lg font-bold text-gradient leading-none">Gourav Das</h4>
                 <span className="text-[10px] text-amber-300 font-mono mt-0.5 block">
-                  AWS Certified Cloud Practitioner
+                  AWS Certified (1000/1000)
                 </span>
               </div>
               <span className="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20">
@@ -86,16 +86,16 @@ const FlipCard = () => {
 
               <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[11px]">
                 <p className="text-gray-300">
+                  ● <strong>Open Source</strong>: 3 Merged PRs (Flint, Clipy, District Social).
+                </p>
+                <p className="text-gray-300">
+                  ● <strong>ShopHub</strong>: Redis 7 sub-5ms cache, Docker & CI/CD.
+                </p>
+                <p className="text-gray-300">
                   ● <strong>FinPulse SaaS</strong>: Multi-tenant Next.js 16, React 19, Neon.
                 </p>
                 <p className="text-gray-300">
-                  ● <strong>ShopHub</strong>: Redis 7 sub-5ms cache & Socket.io MERN.
-                </p>
-                <p className="text-gray-300">
-                  ● <strong>NexusGraph</strong>: FalkorDB & 3-Agent engineering brain.
-                </p>
-                <p className="text-gray-300">
-                  ● <strong>VoiceSprint</strong>: Gemini voice-driven agile Kanban platform.
+                  ● <strong>NexusGraph & VoiceSprint</strong>: FalkorDB & Gemini AI.
                 </p>
               </div>
             </div>

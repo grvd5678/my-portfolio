@@ -37,11 +37,11 @@ const ProjectsAI = () => {
                   NexusGraph — Autonomous Engineering Brain
                 </h3>
                 <p className="text-xs font-medium text-purple-300 mb-4">
-                  Next.js 15 • FastAPI Core • FalkorDB Graph Engine • Docker
+                  Python • FastAPI • Next.js 15 • FalkorDB • Docker • Google Gemini API
                 </p>
 
                 <p className="text-sm text-gray-300 leading-relaxed mb-6">
-                  Engineered an engineering intelligence platform on FalkorDB connecting architectural decisions, microservices, and incident post-mortems into an interconnected property graph. Features a 3-agent orchestration system (<strong>Archivist</strong>, <strong>Guardian</strong>, <strong>Commander</strong>) with multi-hop Cypher queries (*1..5 hops) executing in &lt;1 ms to calculate outage blast radius and automated dependency remediation.
+                  Built a graph-powered engineering intelligence platform on FalkorDB unifying architectural decisions, microservices, and incident post-mortems into a multi-tenant property graph. Authored multi-hop Cypher queries (*1..5 hops) and native graph algorithms (PageRank, shortestPath) executing in &lt;1 ms to compute outage blast radii, dependency bottlenecks, and automated mitigation tasks.
                 </p>
 
                 {/* Architecture Highlights */}
@@ -59,7 +59,7 @@ const ProjectsAI = () => {
 
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {["Next.js 15", "FastAPI", "FalkorDB", "Docker", "Cypher Queries", "Graph Algorithms", "Python"].map((t) => (
+                  {["Python", "FastAPI", "Next.js 15", "FalkorDB", "Docker", "Google Gemini API"].map((t) => (
                     <span
                       key={t}
                       className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-purple-950/40 text-purple-200 border border-purple-500/30"
@@ -119,13 +119,13 @@ const ProjectsAI = () => {
                 </div>
 
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-                  Built an Agile intake platform translating spoken voice requirements directly into structured P0-P3 tickets with auto-generated markdown specifications and drag-and-drop real-time board sync.
+                  Developed an Agile sprint intake platform translating spoken voice requirements via Wispr Flow and Google Gemini API into structured P0-P3 tickets with auto-generated Markdown specs, drag-and-drop Socket.io board sync, and one-click GitHub Issues & Linear Markdown export.
                 </p>
               </div>
 
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {["React 19", "Node.js", "Socket.io", "Google Gemini API", "Tailwind CSS", "Wispr Flow"].map((t) => (
+                  {["React 19", "Node.js", "Express.js", "MongoDB", "Socket.io", "Google Gemini API", "Wispr Flow"].map((t) => (
                     <span
                       key={t}
                       className="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-white/[0.04] text-gray-300 border border-white/10"

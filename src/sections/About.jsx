@@ -2,10 +2,10 @@ import { User, Code2, Sparkles, Cloud, Database } from 'lucide-react';
 import FlipCard from '../components/FlipCard';
 
 const stats = [
-  { value: "B.Tech", label: "CSE • MAKAUT (7.56 CGPA)" },
-  { value: "40+", label: "RESTful Endpoints" },
+  { value: "1000", label: "AWS CCP Score (/1000)" },
+  { value: "3 PRs", label: "Merged Open Source" },
   { value: "<1ms", label: "Graph Query Latency" },
-  { value: "AWS", label: "Certified Cloud Practitioner" },
+  { value: "7.56", label: "B.Tech CSE • MAKAUT" },
 ];
 
 const About = () => {
@@ -30,13 +30,13 @@ const About = () => {
         <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
           <div className="space-y-3.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
             <p>
-              I am a <strong>Full-Stack Software Developer</strong> specializing in Next.js 16, React 19, and the MERN stack with hands-on experience building distributed cloud systems, real-time collaboration engines, and enterprise SaaS platforms.
+              I am a <strong>Full-Stack Software Engineer</strong> specializing in Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI, Django), with hands-on experience architecting distributed cloud applications, real-time WebSocket collaboration engines, and multi-tenant SaaS platforms.
             </p>
             <p>
-              My engineering work includes architecting <strong>FinPulse SaaS</strong> (multi-tenant serverless PostgreSQL with Next.js 16 App Router & Drizzle), <strong>ShopHub</strong> (production MERN e-commerce with sub-5ms Redis 7 caching and Socket.io room state sync), and <strong>NexusGraph</strong> (autonomous engineering brain with FalkorDB knowledge graph and multi-hop Cypher queries executing in &lt;1ms).
+              My engineering work includes architecting <strong>ShopHub</strong> (production MERN e-commerce with sub-5ms Redis 7 caching & GitHub Actions CI/CD), <strong>FinPulse SaaS</strong> (multi-tenant serverless PostgreSQL with Next.js 16 App Router & Drizzle), <strong>VoiceSprint</strong> (Gemini voice Kanban with GitHub Issues & Linear Markdown export), and <strong>NexusGraph</strong> (FalkorDB property graph with &lt;1ms Cypher queries).
             </p>
             <p>
-              As an <strong>AWS Certified Cloud Practitioner</strong>, I bring deep expertise in RESTful API architecture, database modeling (SQL, NoSQL, Graph), and microservice orchestration (Docker, ECS Fargate, CloudWatch, Nginx).
+              I am also an active <strong>Open Source Contributor</strong> with merged PRs in <strong>Flint</strong>, <strong>Clipy</strong>, and <strong>District Social</strong>, and an <strong>AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai).
             </p>
           </div>
 

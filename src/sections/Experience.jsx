@@ -14,9 +14,9 @@ const Experience = () => {
       title: "AWS Certified Cloud Practitioner",
       organization: "Amazon Web Services (AWS)",
       type: "Certifications & Hackathons",
-      badge: "Globally Certified",
+      badge: "Score: 1000/1000",
       duration: "Oct 2026 - Oct 2029",
-      desc: "Demonstrates overall understanding of AWS Cloud concepts, security, compliance, architecture principles, core AWS services (ECS, EC2, S3, VPC, RDS, IAM, CloudWatch), and billing models. Validated by Amazon Web Services.",
+      desc: "Achieved a perfect 1000/1000 score demonstrating deep mastery of AWS Cloud concepts, security, compliance, architecture principles, core AWS services (ECS, EC2, S3, VPC, RDS, IAM, CloudWatch), and billing models.",
       skills: ["AWS Cloud Architecture", "ECS & Compute", "VPC & Networking", "S3 Storage", "IAM & Cloud Security", "CloudWatch"],
       validationNumber: "85072ebc063548f0b29c688c19317a06",
       verificationUrl: "https://aws.amazon.com/verification",
@@ -26,21 +26,48 @@ const Experience = () => {
       featured: true,
     },
     {
+      title: "Flint (flint-fyi/flint) — PR #4105",
+      organization: "Open Source Contributor",
+      type: "Open Source",
+      badge: "PR #4105 (Merged)",
+      duration: "Open Source",
+      desc: "Centralized OSC 8 terminal hyperlink formatting into a shared formatUrl helper in @flint.fyi/cli, removing duplicate ANSI escape sequences across CLI and reporter modules. Added unit tests using vitest-ansi-serializer inline snapshots.",
+      skills: ["TypeScript", "Node.js", "Vitest", "CLI Formatting"],
+    },
+    {
+      title: "Clipy (clipy-recorder/clipy) — PR #60",
+      organization: "Open Source Contributor",
+      type: "Open Source",
+      badge: "PR #60 (Merged)",
+      duration: "Open Source",
+      desc: "Improved HTTP 404 error handling in ProviderError (@clipy/transcribe) to guide users to check their base URL and model name without exposing API keys or response bodies. Added stub-server unit tests in Vitest.",
+      skills: ["TypeScript", "Node.js", "Vitest", "Security"],
+    },
+    {
+      title: "District Social — PR #30",
+      organization: "distronode-corporation/district-social",
+      type: "Open Source",
+      badge: "PR #30 (Merged)",
+      duration: "Open Source",
+      desc: "Re-enabled @typescript-eslint/restrict-template-expressions for test files in eslint.config.js and fixed unsafe FormDataEntryValue template interpolation in cli.test.ts, passing full lint, typecheck, build, and 3,111 tests at 100% coverage.",
+      skills: ["TypeScript", "ESLint", "Vitest", "100% Test Coverage"],
+    },
+    {
       title: "Full Stack Web Development Trainee",
       organization: "Teknowgrade Pvt. Ltd (Remote)",
       type: "Experience & Training",
       badge: "Industrial Training",
       duration: "Feb 2026 - Apr 2026",
-      desc: "Built dynamic web applications using Django: engineered backend logic, user authentication, REST APIs, and relational schemas with hands-on CRUD operations, RBAC, and automated testing suites.",
-      skills: ["Django", "Python", "REST APIs", "CRUD Operations", "RBAC", "Automated Testing"],
+      desc: "Built dynamic web applications using Python (Django), REST APIs, and relational schemas (PostgreSQL/MySQL) with CRUD operations, role-based access control (RBAC), and automated testing suites.",
+      skills: ["Django", "Python", "REST APIs", "PostgreSQL/MySQL", "RBAC", "Automated Testing"],
     },
     {
       title: "AWS re/Start Cloud Trainee",
-      organization: "Tata Strive",
+      organization: "Tata Strive (Dwarka, Delhi)",
       type: "Experience & Training",
       badge: "Core Cloud",
       duration: "Jun 2026 - Oct 2026",
-      desc: "Provisioned and configured core AWS cloud services (VPC, EC2, S3, IAM, Security Groups), Linux administration, and network routing in an enterprise-aligned, project-driven curriculum.",
+      desc: "Provisioned and configured core AWS cloud services (VPC, EC2, S3, IAM, Security Groups), Linux system administration, and network routing in a project-driven curriculum.",
       skills: ["AWS (VPC, EC2, S3)", "Linux Administration", "IAM & Security Groups", "Cloud Networking"],
     },
     {
@@ -53,13 +80,13 @@ const Experience = () => {
       skills: ["Cloud Architecture", "AWS Solutions", "Full-Stack Collaboration"],
     },
     {
-      title: "Big Data Analytics Bootcamp",
+      title: "Big Data Analytics Trainee",
       organization: "NIELIT Kolkata (Ministry of Electronics & IT, Govt. of India)",
       type: "Experience & Training",
       badge: "Govt. of India",
       duration: "Feb 2026",
-      desc: "Completed a 90-hour government-sponsored program covering distributed Big Data systems (Hadoop, HDFS, Spark, Hive) and applied storage operations on Linux.",
-      skills: ["Hadoop", "HDFS", "Apache Spark", "Apache Hive", "Distributed Systems", "Linux"],
+      desc: "Completed a 90-hour government-sponsored bootcamp covering distributed Big Data systems (Hadoop, HDFS, Apache Spark, Hive) and Linux storage operations.",
+      skills: ["Hadoop", "HDFS", "Apache Spark", "Apache Hive", "Blockchain & Big Data", "Linux"],
     },
     {
       title: "The Complete Oracle SQL Certification Course",
@@ -72,7 +99,7 @@ const Experience = () => {
     },
   ];
 
-  const tabs = ["All", "Experience & Training", "Certifications & Hackathons"];
+  const tabs = ["All", "Open Source", "Experience & Training", "Certifications & Hackathons"];
 
   const filteredItems =
     activeTab === "All" ? items : items.filter((item) => item.type === activeTab);

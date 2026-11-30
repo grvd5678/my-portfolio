@@ -10,12 +10,12 @@ const skillGroups = [
     skills: [
       "Next.js 16/15 (App Router)",
       "React 19/18",
-      "Node.js 20 (ES Modules)",
+      "Node.js (ES Modules)",
       "Express.js 5",
+      "FastAPI",
       "Django",
       "Socket.io (WebSockets)",
-      "RESTful API Architecture",
-      "JWT Auth & RBAC",
+      "RESTful APIs & JWT/RBAC",
     ],
   },
   {
@@ -25,8 +25,8 @@ const skillGroups = [
     skills: [
       "PostgreSQL (Neon Serverless)",
       "Redis 7 (Cache-Aside, Sub-5ms)",
-      "FalkorDB (Graph DB / Cypher)",
-      "MongoDB (Atlas & Mongoose 9)",
+      "FalkorDB (Graph DB)",
+      "MongoDB (Atlas & Mongoose)",
       "Drizzle ORM",
       "MySQL",
       "SQLite",
@@ -54,10 +54,10 @@ const skillGroups = [
       "TypeScript",
       "JavaScript (ES6+)",
       "Python",
-      "Tailwind CSS v4",
-      "Data Structures & Algorithms",
-      "OOP & DBMS (NeetCode 150)",
-      "Big Data (Hadoop, HDFS, Spark)",
+      "SQL & Cypher",
+      "HTML5, CSS3 & Tailwind v4",
+      "DSA, OOP & DBMS",
+      "System Design",
     ],
   },
 ];
@@ -75,22 +75,28 @@ const skillProjectMatrix = {
     slideIndex: 3,
     type: "Frontend Core",
   },
-  "Node.js 20 (ES Modules)": {
-    project: "ShopHub & VoiceSprint",
-    impact: "Built 40+ RESTful endpoints, Socket.io event buses, and asynchronous background worker queues.",
+  "Node.js (ES Modules)": {
+    project: "ShopHub, VoiceSprint & Open Source",
+    impact: "Built 40+ RESTful endpoints, Socket.io event buses, and merged CLI/API open-source PRs in Vitest.",
     slideIndex: 3,
-    type: "Backend Runtime",
+    type: "Backend & OSS",
   },
   "Express.js 5": {
-    project: "ShopHub E-Commerce",
+    project: "ShopHub & VoiceSprint",
     impact: "Layered MVC architecture with JWT auth, TLS auto-detection, rate limiting, and Stripe/Razorpay webhooks.",
     slideIndex: 3,
     type: "REST API Cluster",
   },
+  "FastAPI": {
+    project: "NexusGraph",
+    impact: "Built high-speed asynchronous Python APIs orchestrating FalkorDB graph traversals and Gemini workflows.",
+    slideIndex: 4,
+    type: "Python API",
+  },
   "Django": {
-    project: "Python Web Backends",
-    impact: "Implemented secure ORM queries, administrative portals, and modular microservice endpoints.",
-    slideIndex: 3,
+    project: "Teknowgrade Industrial Training",
+    impact: "Built dynamic web applications, REST APIs, relational schemas (PostgreSQL/MySQL), and RBAC.",
+    slideIndex: 6,
     type: "Backend Framework",
   },
   "Socket.io (WebSockets)": {
@@ -99,17 +105,11 @@ const skillProjectMatrix = {
     slideIndex: 3,
     type: "Real-Time Engine",
   },
-  "RESTful API Architecture": {
+  "RESTful APIs & JWT/RBAC": {
     project: "ShopHub & FinPulse",
-    impact: "Designed 40+ validated endpoints with query pagination, compound filters, and cryptographically verified webhooks.",
+    impact: "Designed 40+ validated endpoints with Clerk/Svix cryptographic webhooks and role-based access control.",
     slideIndex: 3,
-    type: "API Design",
-  },
-  "JWT Auth & RBAC": {
-    project: "FinPulse (Clerk/Svix) & ShopHub",
-    impact: "Role-based access control with secure HTTP-only cookie tokens and cryptographically signed webhooks.",
-    slideIndex: 3,
-    type: "Security & Auth",
+    type: "API & Security",
   },
   "PostgreSQL (Neon Serverless)": {
     project: "FinPulse SaaS",
@@ -123,15 +123,15 @@ const skillProjectMatrix = {
     slideIndex: 3,
     type: "Distributed Cache",
   },
-  "FalkorDB (Graph DB / Cypher)": {
-    project: "NexusGraph Autonomous Brain",
+  "FalkorDB (Graph DB)": {
+    project: "NexusGraph",
     impact: "Authored multi-hop Cypher queries (*1..5 hops) in <1ms to calculate microservice blast radius and task DAGs.",
     slideIndex: 3,
     type: "Graph Intelligence",
   },
-  "MongoDB (Atlas & Mongoose 9)": {
-    project: "ShopHub E-Commerce",
-    impact: "Architected 8 schemas with TLS auto-detection, compound indexing, and high-performance aggregation pipelines.",
+  "MongoDB (Atlas & Mongoose)": {
+    project: "ShopHub & VoiceSprint",
+    impact: "Architected 8 Mongoose schemas with TLS auto-detection, compound indexing, and real-time sprint persistence.",
     slideIndex: 3,
     type: "Document Store",
   },
@@ -154,8 +154,8 @@ const skillProjectMatrix = {
     type: "Embedded DB",
   },
   "AWS Certified Cloud Practitioner": {
-    project: "Official AWS Credential",
-    impact: "Score 800+, Validation ID: 85072ebc063548f0b29c688c19317a06. Core VPC, IAM, S3, and ECS Fargate mastery.",
+    project: "Official AWS Credential (1000/1000)",
+    impact: "Perfect Score: 1000/1000 (ID: 85072ebc063548f0b29c688c19317a06). Core VPC, IAM, S3, and ECS Fargate mastery.",
     slideIndex: 6,
     type: "AWS Certification",
   },
@@ -184,8 +184,8 @@ const skillProjectMatrix = {
     type: "Reverse Proxy",
   },
   "GitHub Actions (CI/CD)": {
-    project: "All Production Apps",
-    impact: "Automated linting, build verification, and continuous zero-downtime deployment pipelines.",
+    project: "ShopHub & Open Source",
+    impact: "Automated linting, Vitest coverage gates, and continuous zero-downtime deployment pipelines.",
     slideIndex: 3,
     type: "DevOps Pipeline",
   },
@@ -196,10 +196,10 @@ const skillProjectMatrix = {
     type: "Cloud Hosting",
   },
   "TypeScript": {
-    project: "FinPulse & NexusGraph",
-    impact: "End-to-end type safety, strict interface contracts, and compile-time defect prevention.",
-    slideIndex: 3,
-    type: "Type System",
+    project: "Open Source (Flint, Clipy, District Social) & FinPulse",
+    impact: "3 Merged OSS PRs (100% test coverage across 3,111 tests), strict ESLint rules, and full-stack type safety.",
+    slideIndex: 6,
+    type: "Type System & OSS",
   },
   "JavaScript (ES6+)": {
     project: "All Modern Codebases",
@@ -208,34 +208,34 @@ const skillProjectMatrix = {
     type: "Core Language",
   },
   "Python": {
-    project: "NexusGraph (FastAPI)",
-    impact: "Built asynchronous graph endpoints, agent orchestration scripts, and data pipeline processors.",
+    project: "NexusGraph (FastAPI) & Django",
+    impact: "Built asynchronous graph endpoints, agent orchestration scripts, and RESTful Django applications.",
     slideIndex: 4,
     type: "Backend & Systems",
   },
-  "Tailwind CSS v4": {
+  "SQL & Cypher": {
+    project: "FinPulse SaaS & NexusGraph",
+    impact: "Complex PostgreSQL relational queries and <1ms multi-hop Cypher graph traversals (*1..5 hops).",
+    slideIndex: 3,
+    type: "Query Languages",
+  },
+  "HTML5, CSS3 & Tailwind v4": {
     project: "FinPulse, ShopHub & Portfolio",
     impact: "Engineered responsive glassmorphism UI, theme tokens, and dynamic layout systems.",
     slideIndex: 3,
     type: "UI Architecture",
   },
-  "Data Structures & Algorithms": {
-    project: "Graph Engine & Algorithm Optimization",
-    impact: "Applied Dijkstra shortest-path, PageRank, DFS/BFS traversals, and NeetCode 150 problem-solving.",
+  "DSA, OOP & DBMS": {
+    project: "Graph Engine & Core CS",
+    impact: "Applied PageRank, shortestPath, normalized schemas, and strong algorithmic problem-solving.",
     slideIndex: 4,
     type: "Computer Science",
   },
-  "OOP & DBMS (NeetCode 150)": {
-    project: "System Architecture",
-    impact: "Clean SOLID architecture, normalized relational schemas, and high-concurrency transaction handling.",
-    slideIndex: 5,
-    type: "Core Foundations",
-  },
-  "Big Data (Hadoop, HDFS, Spark)": {
-    project: "Hadoop Storage System (NIELIT)",
-    impact: "Engineered distributed HDFS storage clusters and MapReduce workflows on Linux virtual clusters.",
-    slideIndex: 5,
-    type: "Distributed Systems",
+  "System Design": {
+    project: "ShopHub, FinPulse & NexusGraph",
+    impact: "Multi-tenant isolation, cache-aside invalidation, immutable audit ledgers, and multi-agent architectures.",
+    slideIndex: 3,
+    type: "Architecture",
   },
 };
 
