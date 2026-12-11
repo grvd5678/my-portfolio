@@ -24,6 +24,8 @@ const webProjects = [
     tech: ["Next.js 16", "React 19", "TypeScript", "Neon PostgreSQL", "Drizzle ORM", "Clerk Auth", "Svix", "Tailwind CSS v4"],
     live: "https://finpulse-saas-five.vercel.app/",
     github: "https://github.com/grvd5678",
+    image: "/projects/finpulse.png",
+    domain: "finpulse-saas-five.vercel.app",
     featured: true,
     stats: "Next.js 16 • Drizzle ORM • Multi-Tenant",
     architecture: {
@@ -71,6 +73,8 @@ const webProjects = [
     tech: ["React 18", "Node.js", "Express.js", "Redis 7", "MongoDB Atlas", "Socket.io", "Docker", "GitHub Actions"],
     live: "https://ecommerce-frontend-l3zz.onrender.com/",
     github: "https://github.com/grvd5678/E-Commerce",
+    image: "/projects/shophub.png",
+    domain: "ecommerce-frontend-l3zz.onrender.com",
     featured: true,
     stats: "Sub-5ms Latency • 40+ Endpoints",
     architecture: {
@@ -118,6 +122,8 @@ const webProjects = [
     tech: ["Python", "FastAPI", "Next.js 15", "FalkorDB", "Docker", "Google Gemini API"],
     live: "https://nexusgraph-omega.vercel.app/",
     github: "https://github.com/grvd5678",
+    image: "/projects/nexusgraph.png",
+    domain: "nexusgraph-omega.vercel.app",
     featured: true,
     stats: "<1ms Execution • Graph AI",
     architecture: {
@@ -165,6 +171,8 @@ const webProjects = [
     tech: ["React 19", "Node.js", "Express.js", "MongoDB", "Socket.io", "Google Gemini API", "Wispr Flow"],
     live: "https://voicesprint.onrender.com/",
     github: "https://github.com/grvd5678",
+    image: "/projects/voicesprint.png",
+    domain: "voicesprint.onrender.com",
     featured: true,
     stats: "Zero-Refresh Sync • AI Tickets",
     architecture: {
@@ -209,8 +217,10 @@ const webProjects = [
 const ProjectsWeb = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewMode, setViewMode] = useState("overview"); // 'overview' | 'architecture' | 'metrics'
+  const [missingImages, setMissingImages] = useState({});
 
   const activeProject = webProjects[currentIndex];
+  const isImageMissing = Boolean(missingImages[activeProject.title]);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : webProjects.length - 1));
@@ -326,6 +336,74 @@ const ProjectsWeb = () => {
                 {/* VIEW 1: Overview Mode */}
                 {viewMode === "overview" && (
                   <div className="animate-fadeIn">
+                    {/* Browser-Framed Visual Preview (auto-loads screenshot when added to public/projects/) */}
+                    <a
+                      href={activeProject.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 rounded-xl overflow-hidden border border-white/10 bg-[#05050d] group/preview hover:border-cyan-400/40 transition-all"
+                    >
+                      {/* macOS Browser Top Bar */}
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-white/[0.04] border-b border-white/10">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-rose-500/80" />
+                          <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+                          <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
+                        </div>
+                        <span className="text-[10px] font-mono text-gray-400 truncate max-w-[220px] sm:max-w-xs">
+                          https://{activeProject.domain}
+                        </span>
+                        <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Live
+                        </span>
+                      </div>
+
+                      {/* Screenshot or Clean Branded Preview Fallback */}
+                      {!isImageMissing && activeProject.image ? (
+                        <img
+                          src={activeProject.image}
+                          alt={`${activeProject.title} live preview`}
+                          className="w-full h-36 sm:h-44 object-cover object-top group-hover/preview:scale-[1.02] transition-transform duration-500"
+                          onError={() =>
+                            setMissingImages((prev) => ({ ...prev, [activeProject.title]: true }))
+                          }
+                        />
+                      ) : (
+                        <div className="w-full h-32 sm:h-36 px-4 py-3 bg-gradient-to-br from-cyan-950/30 via-[#080816] to-purple-950/30 flex flex-col justify-between">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono text-cyan-300 font-semibold">
+                              {activeProject.title}
+                            </span>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-gray-300 border border-white/10">
+                              {activeProject.stats}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2 my-auto">
+                            {activeProject.metrics.slice(0, 3).map((m) => (
+                              <div
+                                key={m.label}
+                                className="p-2 rounded-lg bg-white/[0.03] border border-white/10 text-center"
+                              >
+                                <span className="text-sm font-bold font-mono text-white block">
+                                  {m.value}
+                                </span>
+                                <span className="text-[9px] text-gray-400 block truncate">
+                                  {m.label}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="flex items-center justify-between text-[10px] font-mono text-gray-400">
+                            <span>Click to launch live deployment</span>
+                            <span className="text-cyan-400 group-hover/preview:translate-x-0.5 transition-transform">
+                              Open App ↗
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </a>
+
                     <p className="text-sm text-gray-300 leading-relaxed mb-5">
                       {activeProject.desc}
                     </p>

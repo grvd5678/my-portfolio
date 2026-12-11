@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Award, CheckCircle2, Building2, Eye, ShieldCheck, ExternalLink } from "lucide-react";
+import { Award, CheckCircle2, Building2, Eye, ShieldCheck, ExternalLink, GitPullRequest } from "lucide-react";
 import MorphingTabs from "../components/MorphingTabs";
 import TiltCard from "../components/TiltCard";
 import CertificateModal from "../components/CertificateModal";
@@ -33,6 +33,7 @@ const Experience = () => {
       duration: "Open Source",
       desc: "Centralized OSC 8 terminal hyperlink formatting into a shared formatUrl helper in @flint.fyi/cli, removing duplicate ANSI escape sequences across CLI and reporter modules. Added unit tests using vitest-ansi-serializer inline snapshots.",
       skills: ["TypeScript", "Node.js", "Vitest", "CLI Formatting"],
+      prUrl: "https://github.com/flint-fyi/flint/pull/4105",
     },
     {
       title: "Clipy (clipy-recorder/clipy) — PR #60",
@@ -42,6 +43,7 @@ const Experience = () => {
       duration: "Open Source",
       desc: "Improved HTTP 404 error handling in ProviderError (@clipy/transcribe) to guide users to check their base URL and model name without exposing API keys or response bodies. Added stub-server unit tests in Vitest.",
       skills: ["TypeScript", "Node.js", "Vitest", "Security"],
+      prUrl: "https://github.com/clipy-recorder/clipy/pull/60",
     },
     {
       title: "District Social — PR #30",
@@ -51,6 +53,7 @@ const Experience = () => {
       duration: "Open Source",
       desc: "Re-enabled @typescript-eslint/restrict-template-expressions for test files in eslint.config.js and fixed unsafe FormDataEntryValue template interpolation in cli.test.ts, passing full lint, typecheck, build, and 3,111 tests at 100% coverage.",
       skills: ["TypeScript", "ESLint", "Vitest", "100% Test Coverage"],
+      prUrl: "https://github.com/distronode-corporation/district-social/pull/30",
     },
     {
       title: "Full Stack Web Development Trainee",
@@ -133,7 +136,7 @@ const Experience = () => {
       </div>
 
       {/* Grid of Experience & Certificate Cards */}
-      <div className="grid md:grid-cols-2 gap-4 max-h-[58vh] overflow-y-auto pr-1 no-scrollbar">
+      <div className="grid md:grid-cols-2 gap-4">
         {filteredItems.map((item, idx) => (
           <TiltCard key={idx} maxTilt={4} className="h-full">
             <div
@@ -189,6 +192,16 @@ const Experience = () => {
                     Badge: {item.badge}
                   </span>
                   <div className="flex items-center gap-2">
+                    {item.prUrl && (
+                      <a
+                        href={item.prUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-medium transition-all"
+                      >
+                        <GitPullRequest size={11} /> View Merged PR
+                      </a>
+                    )}
                     {item.live && (
                       <a
                         href={item.live}
