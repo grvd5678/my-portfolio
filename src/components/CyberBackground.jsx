@@ -1,93 +1,86 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from 'react';
 
 const CyberBackground = () => {
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
-  const [isTouch, setIsTouch] = useState(false);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    // Detect touch devices to optimize performance
-    const checkTouch = () => {
-      setIsTouch(
-        "ontouchstart" in window ||
-          navigator.maxTouchPoints > 0 ||
-          window.innerWidth < 768
-      );
-    };
-    checkTouch();
-    window.addEventListener("resize", checkTouch);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
     let animationFrameId;
-    let targetX = -1000;
-    let targetY = -1000;
-    let currentX = -1000;
-    let currentY = -1000;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-    const handleMouseMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+    const starCount = Math.min(110, Math.floor((width * height) / 14000));
+    const stars = Array.from({ length: starCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.3 + 0.3,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+      alpha: Math.random() * 0.55 + 0.15,
+      twinkleSpeed: Math.random() * 0.015 + 0.005,
+      phase: Math.random() * Math.PI * 2,
+      isCyan: Math.random() > 0.78,
+    }));
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     };
 
-    // Smooth Lerp animation for the spotlight
-    const smoothFollow = () => {
-      currentX += (targetX - currentX) * 0.15;
-      currentY += (targetY - currentY) * 0.15;
-      setMousePos({ x: currentX, y: currentY });
-      animationFrameId = requestAnimationFrame(smoothFollow);
+    window.addEventListener('resize', handleResize);
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += s.twinkleSpeed;
+
+        if (s.x < 0) s.x = width;
+        if (s.x > width) s.x = 0;
+        if (s.y < 0) s.y = height;
+        if (s.y > height) s.y = 0;
+
+        const currentAlpha = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.isCyan
+          ? `rgba(34, 211, 238, ${currentAlpha})`
+          : `rgba(255, 255, 255, ${currentAlpha * 0.85})`;
+        ctx.fill();
+      }
+
+      animationFrameId = requestAnimationFrame(render);
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    animationFrameId = requestAnimationFrame(smoothFollow);
+    render();
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", checkTouch);
+      window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* 1. Deep Obsidian Base */}
-      <div className="absolute inset-0 bg-[#070714]" />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050505]">
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
-      {/* 2. Cyber Matrix Grid with Vignette Mask */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-60 [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_60%,transparent_100%)]" />
-      <div className="absolute inset-0 bg-cyber-dots opacity-40 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_40%,transparent_100%)]" />
-
-      {/* 3. Floating Aurora Ambient Orbs */}
-      {/* Orb 1: Electric Violet (Top Left) */}
+      {/* Subtle ambient cyan radial glows */}
       <div
-        className="absolute -top-24 -left-24 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-purple-600/25 to-indigo-600/10 blur-[130px] animate-aurora-1"
-        style={{ willChange: "transform" }}
+        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full opacity-20 blur-[140px]"
+        style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.28) 0%, transparent 70%)' }}
       />
-
-      {/* Orb 2: Cyber Cyan (Right Center) */}
       <div
-        className="absolute top-1/3 -right-28 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-cyan-500/20 to-blue-600/10 blur-[130px] animate-aurora-2"
-        style={{ willChange: "transform" }}
+        className="absolute bottom-0 -right-40 w-[520px] h-[520px] rounded-full opacity-15 blur-[150px]"
+        style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%)' }}
       />
-
-      {/* Orb 3: Deep Neon Purple (Bottom Left) */}
-      <div
-        className="absolute -bottom-32 left-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-purple-900/25 via-pink-600/10 to-transparent blur-[140px] animate-aurora-1"
-        style={{ willChange: "transform" }}
-      />
-
-      {/* 4. Interactive Mouse Spotlight Glow (Active on Desktop) */}
-      {!isTouch && (
-        <div
-          className="absolute inset-0 transition-opacity duration-500"
-          style={{
-            background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(147, 51, 234, 0.14), rgba(6, 182, 212, 0.06) 40%, transparent 80%)`,
-          }}
-        />
-      )}
-
-      {/* 5. Subtle Ambient Noise Overlay */}
-      <div className="absolute inset-0 opacity-[0.015] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
     </div>
   );
 };
 
 export default CyberBackground;
-

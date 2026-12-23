@@ -4,61 +4,79 @@
 
 @layer base {
   :root {
-    --accent-home: #8b5cf6;
-    --accent-about: #a855f7;
-    --accent-skills: #ec4899;
-    --accent-web: #06b6d4;
-    --accent-ai: #8b5cf6;
-    --accent-systems: #f59e0b;
-    --accent-experience: #10b981;
-    --accent-contact: #f97316;
+    --accent: #22d3ee;
+    --accent-dim: rgba(34, 211, 238, 0.14);
+    --surface: #0a0a0a;
+    --bg-base: #050505;
   }
 
   * {
     @apply scroll-smooth;
   }
-  
+
   body {
-    @apply bg-[#06060f] text-gray-100 selection:bg-purple-500/30 selection:text-purple-200 antialiased;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    @apply bg-[#050505] text-gray-100 selection:bg-cyan-400/25 selection:text-cyan-200 antialiased;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cyan-300 via-sky-400 to-cyan-200 bg-clip-text text-transparent;
   }
 
   .text-gradient-cyan {
-    @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent;
   }
 
-  .text-gradient-purple {
-    @apply bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent;
+  /* 3D Chrome Metallic Extruded Text */
+  .chrome-text {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #e2e8f0 28%,
+      #475569 50%,
+      #0f172a 53%,
+      #22d3ee 78%,
+      #cffafe 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 32px rgba(34, 211, 238, 0.12));
   }
 
-  .text-gradient-amber {
-    @apply bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent;
+  .chrome-text-silver {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(203, 213, 225, 0.85) 36%,
+      rgba(51, 65, 85, 0.7) 52%,
+      rgba(15, 23, 42, 0.85) 54%,
+      rgba(148, 163, 184, 0.75) 85%,
+      rgba(34, 211, 238, 0.65) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .bg-cyber-grid {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(147, 51, 234, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(147, 51, 234, 0.07) 1px, transparent 1px);
-  }
-
-  .bg-cyber-dots {
-    background-size: 28px 28px;
-    background-image: radial-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 1px);
+  /* Receding Perspective Wireframe Floor */
+  .hero-grid-floor {
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(600px) rotateX(68deg);
+    transform-origin: center top;
   }
 
   .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.06] transition-all duration-300;
-  }
-
-  .glass-dock {
-    @apply bg-[#0c0c1a]/75 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-purple-950/40;
+    @apply bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/[0.08] hover:border-cyan-400/40 transition-all duration-300;
   }
 
   .perspective-1000 {
@@ -79,88 +97,15 @@
   }
 }
 
-/* 3D Domain Rotator Scene & Carousel */
-.scene-rotator {
-  width: 250px;
-  height: 150px;
-  position: relative;
-  perspective: 1100px;
-  margin: 0 auto;
-}
-
-.carousel-rotator {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.carousel-rotator__cell {
-  position: absolute;
-  width: 220px;
-  height: 130px;
-  left: 15px;
-  top: 10px;
-  border-radius: 18px;
-  background: #0d0c1e;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.8);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, border-color 0.3s;
-}
-
-/* Aurora Drift Keyframes */
-@keyframes aurora-orbit-1 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
   }
-  33% {
-    transform: translate(60px, -80px) scale(1.15);
-  }
-  66% {
-    transform: translate(-50px, 50px) scale(0.9);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
+  50% {
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.95);
   }
 }
 
-@keyframes aurora-orbit-2 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(-70px, 70px) scale(1.1);
-  }
-  66% {
-    transform: translate(50px, -40px) scale(0.95);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+.glow-dot {
+  animation: pulse-glow 2.4s ease-in-out infinite;
 }
-
-.animate-aurora-1 {
-  animation: aurora-orbit-1 18s ease-in-out infinite;
-}
-
-.animate-aurora-2 {
-  animation: aurora-orbit-2 22s ease-in-out infinite;
-}
-
-/* Custom Hide Scrollbar for Horizontal Sliders */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-

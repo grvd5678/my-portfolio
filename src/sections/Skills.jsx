@@ -1,357 +1,171 @@
-import { useState } from "react";
-import { Cpu, Code2, Layout, Database, Cloud, Sparkles, ArrowRight } from "lucide-react";
-import DomainRotator from "../components/DomainRotator";
+import { useState } from 'react';
+import { ArrowUpRight, Cpu, Layers, Network, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  SiDjango,
+  SiDocker,
+  SiDrizzle,
+  SiExpress,
+  SiFastapi,
+  SiGithubactions,
+  SiGraphql,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNginx,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiSocketdotio,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
 
-const skillGroups = [
-  {
-    category: "Full-Stack & Web Core",
-    icon: <Layout className="text-cyan-400" size={18} />,
-    color: "border-cyan-500/30",
-    skills: [
-      "Next.js 16/15 (App Router)",
-      "React 19/18",
-      "Node.js (ES Modules)",
-      "Express.js 5",
-      "FastAPI",
-      "Django",
-      "Socket.io (WebSockets)",
-      "RESTful APIs & JWT/RBAC",
-    ],
-  },
-  {
-    category: "Databases & Caching",
-    icon: <Database className="text-purple-400" size={18} />,
-    color: "border-purple-500/30",
-    skills: [
-      "PostgreSQL (Neon Serverless)",
-      "Redis 7 (Cache-Aside, Sub-5ms)",
-      "FalkorDB (Graph DB)",
-      "MongoDB (Atlas & Mongoose)",
-      "Drizzle ORM",
-      "MySQL",
-      "SQLite",
-    ],
-  },
-  {
-    category: "Cloud & DevOps",
-    icon: <Cloud className="text-amber-400" size={18} />,
-    color: "border-amber-500/30",
-    skills: [
-      "AWS Certified Cloud Practitioner",
-      "AWS (ECS Fargate, EC2, S3)",
-      "AWS (CloudWatch, VPC, IAM)",
-      "Docker & Docker Compose",
-      "Nginx",
-      "GitHub Actions (CI/CD)",
-      "Vercel & Render",
-    ],
-  },
-  {
-    category: "Languages & Core CS",
-    icon: <Code2 className="text-pink-400" size={18} />,
-    color: "border-pink-500/30",
-    skills: [
-      "TypeScript",
-      "JavaScript (ES6+)",
-      "Python",
-      "SQL & Cypher",
-      "HTML5, CSS3 & Tailwind v4",
-      "DSA, OOP & DBMS",
-      "System Design",
-    ],
-  },
+const categories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & DevOps', 'Core CS'];
+
+const skillsList = [
+  { name: 'Next.js 16', Icon: SiNextdotjs, color: '#ffffff', category: 'Frontend', project: 'FinPulse SaaS & NexusGraph', impact: 'Multi-tenant edge middleware, Server Components & Actions with zero cold bloat.' },
+  { name: 'React 19', Icon: SiReact, color: '#61DAFB', category: 'Frontend', project: 'FinPulse, ShopHub & VoiceSprint', impact: 'Real-time drag-and-drop Kanban, collaborative carts & Server Actions.' },
+  { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6', category: 'Frontend', project: 'Open Source & FinPulse', impact: '3 merged OSS PRs (100% test coverage across 3,111 tests) and strict type safety.' },
+  { name: 'Tailwind v4', Icon: SiTailwindcss, color: '#06B6D4', category: 'Frontend', project: 'All Web Platforms', impact: 'Responsive design systems, dark-mode glassmorphism & zero-runtime CSS.' },
+  { name: 'HTML5 / CSS3', Icon: SiHtml5, color: '#E34F26', category: 'Frontend', project: 'Web Core', impact: 'Semantic accessibility, custom keyframe animations & modern grid layouts.' },
+  { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E', category: 'Frontend', project: 'ShopHub & VoiceSprint', impact: 'ES6+ async patterns, Web Speech API & event-driven client state.' },
+
+  { name: 'Node.js', Icon: SiNodedotjs, color: '#339933', category: 'Backend', project: 'ShopHub & Open Source', impact: '40+ RESTful endpoints, Socket.io event buses & merged Vitest CLI/API PRs.' },
+  { name: 'Express.js 5', Icon: SiExpress, color: '#ffffff', category: 'Backend', project: 'ShopHub & VoiceSprint', impact: 'Layered MVC architecture with JWT auth, rate limiting & Stripe/Razorpay webhooks.' },
+  { name: 'FastAPI', Icon: SiFastapi, color: '#009688', category: 'Backend', project: 'NexusGraph', impact: 'High-speed async Python APIs orchestrating FalkorDB traversals & Gemini.' },
+  { name: 'Django', Icon: SiDjango, color: '#44B78B', category: 'Backend', project: 'Teknowgrade Training', impact: 'Dynamic web apps, REST APIs, relational schemas & role-based access control.' },
+  { name: 'Socket.io', Icon: SiSocketdotio, color: '#ffffff', category: 'Backend', project: 'ShopHub & VoiceSprint', impact: 'Bi-directional room sync for multiplayer carts & zero-refresh Kanban boards.' },
+  { name: 'REST & JWT', Icon: ShieldCheck, color: '#22d3ee', category: 'Backend', project: 'ShopHub & FinPulse', impact: '40+ validated endpoints with Clerk/Svix cryptographic webhooks & RBAC.' },
+
+  { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1', category: 'Database', project: 'FinPulse SaaS', impact: 'Neon serverless Postgres with Drizzle ORM migrations & tenant isolation.' },
+  { name: 'Redis 7', Icon: SiRedis, color: '#DC382D', category: 'Database', project: 'ShopHub E-Commerce', impact: 'Cache-aside layer delivering sub-5ms read latencies with auto-invalidation.' },
+  { name: 'FalkorDB', Icon: Network, color: '#22d3ee', category: 'Database', project: 'NexusGraph', impact: 'Multi-hop Cypher queries (*1..5 hops) in <1ms for microservice blast radius.' },
+  { name: 'MongoDB', Icon: SiMongodb, color: '#47A248', category: 'Database', project: 'ShopHub & VoiceSprint', impact: '8 Mongoose schemas with TLS auto-detection & compound indexing.' },
+  { name: 'Drizzle ORM', Icon: SiDrizzle, color: '#C5F74F', category: 'Database', project: 'FinPulse SaaS', impact: 'Type-safe SQL schemas with zero runtime overhead & automated migrations.' },
+  { name: 'MySQL', Icon: SiMysql, color: '#4479A1', category: 'Database', project: 'Relational Systems', impact: 'Normalized relational schemas, ACID transactions & foreign-key validation.' },
+
+  { name: 'AWS CCP', Icon: FaAws, color: '#FF9900', category: 'Cloud & DevOps', project: 'AWS Credential (1000/1000)', impact: 'Perfect 1000/1000 score. Core VPC, IAM, S3, EC2 & ECS Fargate mastery.' },
+  { name: 'Docker', Icon: SiDocker, color: '#2496ED', category: 'Cloud & DevOps', project: 'ShopHub & NexusGraph', impact: 'Multi-container Compose orchestration linking Mongo, Redis, Node & Nginx.' },
+  { name: 'Nginx', Icon: SiNginx, color: '#009639', category: 'Cloud & DevOps', project: 'ShopHub E-Commerce', impact: 'Reverse proxy, SSL termination, payload limits & static edge caching.' },
+  { name: 'GitHub CI/CD', Icon: SiGithubactions, color: '#2088FF', category: 'Cloud & DevOps', project: 'ShopHub & Open Source', impact: 'Automated linting, Vitest coverage gates & zero-downtime deployments.' },
+  { name: 'Vercel/Render', Icon: SiVercel, color: '#ffffff', category: 'Cloud & DevOps', project: 'FinPulse & ShopHub', impact: 'Edge-hosted Next.js apps with automated previews & production SSL.' },
+
+  { name: 'Python', Icon: SiPython, color: '#3776AB', category: 'Core CS', project: 'NexusGraph & Django', impact: 'Async backend services, graph algorithm orchestration & REST APIs.' },
+  { name: 'SQL & Cypher', Icon: SiGraphql, color: '#E10098', category: 'Core CS', project: 'FinPulse & NexusGraph', impact: 'Relational optimization & multi-hop graph traversals (PageRank, shortestPath).' },
+  { name: 'System Design', Icon: Layers, color: '#22d3ee', category: 'Core CS', project: 'Distributed Platforms', impact: 'Cache-aside patterns, multi-tenancy, event buses & fault-tolerant pipelines.' },
+  { name: 'DSA & OOP', Icon: Cpu, color: '#38bdf8', category: 'Core CS', project: 'Core Engineering', impact: 'Strong algorithmic problem solving, DBMS & clean modular architecture.' },
 ];
 
-const skillProjectMatrix = {
-  "Next.js 16/15 (App Router)": {
-    project: "FinPulse SaaS & NexusGraph",
-    impact: "Architected multi-tenant edge routing (middleware.ts), Server Components & Actions with zero cold bloat.",
-    slideIndex: 3,
-    type: "Production SaaS",
-  },
-  "React 19/18": {
-    project: "FinPulse, ShopHub & VoiceSprint",
-    impact: "Engineered real-time drag-and-drop Kanban, collaborative shopping rooms, and modern Server Actions.",
-    slideIndex: 3,
-    type: "Frontend Core",
-  },
-  "Node.js (ES Modules)": {
-    project: "ShopHub, VoiceSprint & Open Source",
-    impact: "Built 40+ RESTful endpoints, Socket.io event buses, and merged CLI/API open-source PRs in Vitest.",
-    slideIndex: 3,
-    type: "Backend & OSS",
-  },
-  "Express.js 5": {
-    project: "ShopHub & VoiceSprint",
-    impact: "Layered MVC architecture with JWT auth, TLS auto-detection, rate limiting, and Stripe/Razorpay webhooks.",
-    slideIndex: 3,
-    type: "REST API Cluster",
-  },
-  "FastAPI": {
-    project: "NexusGraph",
-    impact: "Built high-speed asynchronous Python APIs orchestrating FalkorDB graph traversals and Gemini workflows.",
-    slideIndex: 4,
-    type: "Python API",
-  },
-  "Django": {
-    project: "Teknowgrade Industrial Training",
-    impact: "Built dynamic web applications, REST APIs, relational schemas (PostgreSQL/MySQL), and RBAC.",
-    slideIndex: 6,
-    type: "Backend Framework",
-  },
-  "Socket.io (WebSockets)": {
-    project: "ShopHub & VoiceSprint",
-    impact: "Delivered bi-directional room synchronization for multiplayer carts and zero-refresh Kanban broadcast.",
-    slideIndex: 3,
-    type: "Real-Time Engine",
-  },
-  "RESTful APIs & JWT/RBAC": {
-    project: "ShopHub & FinPulse",
-    impact: "Designed 40+ validated endpoints with Clerk/Svix cryptographic webhooks and role-based access control.",
-    slideIndex: 3,
-    type: "API & Security",
-  },
-  "PostgreSQL (Neon Serverless)": {
-    project: "FinPulse SaaS",
-    impact: "Engineered zero-idle-cost serverless relational database with Drizzle ORM migrations and tenant isolation.",
-    slideIndex: 3,
-    type: "Relational DB",
-  },
-  "Redis 7 (Cache-Aside, Sub-5ms)": {
-    project: "ShopHub E-Commerce",
-    impact: "Implemented cache-aside layer delivering sub-5ms read latencies with automated key invalidation on write.",
-    slideIndex: 3,
-    type: "Distributed Cache",
-  },
-  "FalkorDB (Graph DB)": {
-    project: "NexusGraph",
-    impact: "Authored multi-hop Cypher queries (*1..5 hops) in <1ms to calculate microservice blast radius and task DAGs.",
-    slideIndex: 3,
-    type: "Graph Intelligence",
-  },
-  "MongoDB (Atlas & Mongoose)": {
-    project: "ShopHub & VoiceSprint",
-    impact: "Architected 8 Mongoose schemas with TLS auto-detection, compound indexing, and real-time sprint persistence.",
-    slideIndex: 3,
-    type: "Document Store",
-  },
-  "Drizzle ORM": {
-    project: "FinPulse SaaS",
-    impact: "Constructed type-safe SQL schemas, zero runtime overhead, and automated database migration pipelines.",
-    slideIndex: 3,
-    type: "Type-Safe ORM",
-  },
-  "MySQL": {
-    project: "Relational Systems",
-    impact: "Structured normalized relational schemas, ACID transactions, and foreign key constraint validation.",
-    slideIndex: 3,
-    type: "SQL Database",
-  },
-  "SQLite": {
-    project: "Local Embedded Testing",
-    impact: "Fast in-memory and file-based zero-configuration database testing for rapid prototyping.",
-    slideIndex: 3,
-    type: "Embedded DB",
-  },
-  "AWS Certified Cloud Practitioner": {
-    project: "Official AWS Credential (1000/1000)",
-    impact: "Perfect Score: 1000/1000 (ID: 85072ebc063548f0b29c688c19317a06). Core VPC, IAM, S3, and ECS Fargate mastery.",
-    slideIndex: 6,
-    type: "AWS Certification",
-  },
-  "AWS (ECS Fargate, EC2, S3)": {
-    project: "Cloud Deployments",
-    impact: "Serverless container orchestration on ECS Fargate, S3 asset buckets, and resilient EC2 hosting.",
-    slideIndex: 6,
-    type: "Cloud Compute",
-  },
-  "AWS (CloudWatch, VPC, IAM)": {
-    project: "Cloud Infrastructure",
-    impact: "Engineered isolated VPC subnets, least-privilege IAM policies, and CloudWatch performance monitoring.",
-    slideIndex: 6,
-    type: "Cloud Security",
-  },
-  "Docker & Docker Compose": {
-    project: "ShopHub & NexusGraph",
-    impact: "Multi-container orchestration linking Mongo, Redis, Node API, and Nginx reverse proxies with health checks.",
-    slideIndex: 5,
-    type: "Containerization",
-  },
-  "Nginx": {
-    project: "ShopHub E-Commerce",
-    impact: "Configured reverse proxy, SSL termination, client payload limits, and static asset edge caching.",
-    slideIndex: 5,
-    type: "Reverse Proxy",
-  },
-  "GitHub Actions (CI/CD)": {
-    project: "ShopHub & Open Source",
-    impact: "Automated linting, Vitest coverage gates, and continuous zero-downtime deployment pipelines.",
-    slideIndex: 3,
-    type: "DevOps Pipeline",
-  },
-  "Vercel & Render": {
-    project: "FinPulse & ShopHub",
-    impact: "Edge-hosted Next.js apps with automated preview deployments and production SSL certs.",
-    slideIndex: 3,
-    type: "Cloud Hosting",
-  },
-  "TypeScript": {
-    project: "Open Source (Flint, Clipy, District Social) & FinPulse",
-    impact: "3 Merged OSS PRs (100% test coverage across 3,111 tests), strict ESLint rules, and full-stack type safety.",
-    slideIndex: 6,
-    type: "Type System & OSS",
-  },
-  "JavaScript (ES6+)": {
-    project: "All Modern Codebases",
-    impact: "Mastery of ES Modules, async/await, closures, functional array methods, and event loops.",
-    slideIndex: 3,
-    type: "Core Language",
-  },
-  "Python": {
-    project: "NexusGraph (FastAPI) & Django",
-    impact: "Built asynchronous graph endpoints, agent orchestration scripts, and RESTful Django applications.",
-    slideIndex: 4,
-    type: "Backend & Systems",
-  },
-  "SQL & Cypher": {
-    project: "FinPulse SaaS & NexusGraph",
-    impact: "Complex PostgreSQL relational queries and <1ms multi-hop Cypher graph traversals (*1..5 hops).",
-    slideIndex: 3,
-    type: "Query Languages",
-  },
-  "HTML5, CSS3 & Tailwind v4": {
-    project: "FinPulse, ShopHub & Portfolio",
-    impact: "Engineered responsive glassmorphism UI, theme tokens, and dynamic layout systems.",
-    slideIndex: 3,
-    type: "UI Architecture",
-  },
-  "DSA, OOP & DBMS": {
-    project: "Graph Engine & Core CS",
-    impact: "Applied PageRank, shortestPath, normalized schemas, and strong algorithmic problem-solving.",
-    slideIndex: 4,
-    type: "Computer Science",
-  },
-  "System Design": {
-    project: "ShopHub, FinPulse & NexusGraph",
-    impact: "Multi-tenant isolation, cache-aside invalidation, immutable audit ledgers, and multi-agent architectures.",
-    slideIndex: 3,
-    type: "Architecture",
-  },
-};
-
 const Skills = ({ onNavigateSlide }) => {
-  const [activeSkill, setActiveSkill] = useState("Next.js 16/15 (App Router)");
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedSkill, setSelectedSkill] = useState(skillsList[0]);
 
-  const activeConnection = skillProjectMatrix[activeSkill] || null;
+  const filteredSkills =
+    activeCategory === 'All'
+      ? skillsList
+      : skillsList.filter((s) => s.category === activeCategory);
 
   return (
-    <div className="w-full h-full flex flex-col justify-center max-w-6xl mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto w-full">
       {/* Header */}
-      <div className="mb-5 sm:mb-6 border-b border-white/10 pb-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-300 border border-pink-500/20 mb-2">
-          <Cpu size={13} /> Toolbox & Competencies
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p className="text-xs font-mono tracking-[0.22em] uppercase text-[#22d3ee] mb-3">
+            02 — MY SKILLS
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-white leading-none">
+            TECHNICAL <span className="text-[#22d3ee]">SKILLS.</span>
+          </h2>
+          <p className="text-sm text-gray-400 mt-3 max-w-xl font-light">
+            Technologies and tools I use to architect scalable full-stack platforms, cloud infrastructure, and real-time systems.
+          </p>
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-          Technical <span className="text-gradient">Skills</span>
-        </h2>
-        <p className="text-xs sm:text-sm text-gray-400 mt-1">
-          Modern full-stack technologies, distributed cloud infrastructure, and AI systems linked to real production applications.
-        </p>
-      </div>
 
-      {/* Grid: 4 Grouped Cards on Left (7 cols) + 3D Domain Rotator on Right (5 cols) */}
-      <div className="grid lg:grid-cols-12 gap-5 items-start">
-        {/* Left Column: 4 Skill Cards Grid + Interactive Skill-to-Project Matrix Inspector */}
-        <div className="lg:col-span-7 flex flex-col gap-3.5">
-          <div className="grid sm:grid-cols-2 gap-3.5">
-            {skillGroups.map((group) => (
-              <div
-                key={group.category}
-                className={`p-3.5 rounded-2xl bg-[#0b0b18]/85 border ${group.color} backdrop-blur-xl hover:border-white/30 transition-all flex flex-col justify-between shadow-lg shadow-black/20`}
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
+                  active
+                    ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'
+                    : 'border-white/[0.1] bg-[#0a0a0a] text-gray-400 hover:text-white hover:border-white/25'
+                }`}
               >
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10">
-                      {group.icon}
-                    </div>
-                    <h3 className="text-xs font-bold text-white tracking-wide">{group.category}</h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => {
-                      const isHovered = activeSkill === skill;
-                      return (
-                        <button
-                          key={skill}
-                          type="button"
-                          onMouseEnter={() => setActiveSkill(skill)}
-                          onClick={() => setActiveSkill(skill)}
-                          className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-all text-left ${
-                            isHovered
-                              ? "bg-cyan-500/20 text-cyan-200 border-cyan-400 shadow-sm shadow-cyan-500/20"
-                              : "bg-white/[0.03] text-gray-200 border-white/10 hover:border-cyan-400/50 hover:bg-white/[0.08]"
-                          }`}
-                        >
-                          {skill}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Interactive Skill-to-Project Connection Inspector */}
-          <div
-            className={`p-3.5 rounded-xl border transition-all duration-300 ${
-              activeConnection
-                ? "bg-gradient-to-r from-cyan-950/40 via-purple-950/30 to-[#0b0b18] border-cyan-500/40 shadow-lg shadow-cyan-950/30"
-                : "bg-white/[0.02] border-white/10"
-            }`}
-          >
-            {activeConnection ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                    <span className="text-xs font-bold text-white font-mono">{activeSkill}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                      {activeConnection.type}
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-300 leading-relaxed">
-                    <span className="text-cyan-300 font-semibold">Applied in {activeConnection.project}:</span>{" "}
-                    {activeConnection.impact}
-                  </p>
-                </div>
-                {onNavigateSlide && (
-                  <button
-                    onClick={() => onNavigateSlide(activeConnection.slideIndex)}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    <span>View Project</span>
-                    <ArrowRight size={13} />
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center justify-between text-xs text-gray-400 py-1">
-                <div className="flex items-center gap-2">
-                  <Sparkles size={14} className="text-purple-400 shrink-0" />
-                  <span>Hover or tap any skill pill above to inspect real-world project impact and architecture linkage.</span>
-                </div>
-                <span className="text-[10px] font-mono text-cyan-400/80 hidden sm:inline">Skill Matrix</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* 3D Domain Rotator (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col justify-center items-center h-full">
-          <DomainRotator />
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
+
+      {/* Responsive Square-Rounded Tech Logo Grid */}
+      <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 gap-3">
+        {filteredSkills.map((skill) => {
+          const isSelected = selectedSkill?.name === skill.name;
+          const IconComponent = skill.Icon;
+          return (
+            <button
+              key={skill.name}
+              onClick={() => setSelectedSkill(skill)}
+              onMouseEnter={() => setSelectedSkill(skill)}
+              className={`group p-3.5 rounded-xl bg-[#0a0a0a] border transition-all duration-200 flex flex-col items-center justify-center gap-2.5 aspect-square text-center ${
+                isSelected
+                  ? 'border-[#22d3ee]/70 bg-[#22d3ee]/[0.06] shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+                  : 'border-white/[0.08] hover:border-[#22d3ee]/40 hover:bg-white/[0.03]'
+              }`}
+            >
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/[0.03] border border-white/[0.06] group-hover:scale-110 transition-transform duration-200">
+                <IconComponent
+                  size={20}
+                  style={{ color: skill.color }}
+                  aria-hidden="true"
+                />
+              </div>
+              <span className="text-[11px] font-medium text-gray-300 group-hover:text-white leading-tight line-clamp-1">
+                {skill.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Selected Skill Proof Bar */}
+      {selectedSkill && (
+        <div className="mt-8 p-5 rounded-xl bg-[#0a0a0a] border border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="p-2.5 rounded-lg bg-[#22d3ee]/10 border border-[#22d3ee]/30 text-[#22d3ee] shrink-0">
+              <Sparkles size={18} />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-bold text-white">{selectedSkill.name}</span>
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.05] text-[#22d3ee] border border-white/10">
+                  {selectedSkill.project}
+                </span>
+              </div>
+              <p className="text-xs text-gray-400 mt-1">{selectedSkill.impact}</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onNavigateSlide && onNavigateSlide(3)}
+            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#22d3ee] hover:underline shrink-0 self-start sm:self-center"
+          >
+            <span>See in Projects</span>
+            <ArrowUpRight size={14} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

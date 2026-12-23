@@ -1,214 +1,243 @@
-import { useState } from "react";
-import { ExternalLink, Sparkles, FolderGit2 } from "lucide-react";
-import { useScrollAnimation } from "../hooks/useScrollAnimation";
-import TiltCard from "../components/TiltCard";
-import MorphingTabs from "../components/MorphingTabs";
+import { useState } from 'react';
+import { ArrowUpRight, Github } from 'lucide-react';
+
+const projectCategories = ['All', 'Web & SaaS', 'AI & Graph', 'Systems'];
+
+const projects = [
+  {
+    title: 'FinPulse SaaS',
+    category: 'Web & SaaS',
+    typeLabel: 'MULTI-TENANT FINTECH SAAS',
+    badgeLabel: 'WEB APPLICATION',
+    desc: 'Enterprise multi-tenant FinTech SaaS built with Next.js 16 App Router, React 19 Server Actions, and Neon serverless PostgreSQL with Drizzle ORM at $0 idle infrastructure cost.',
+    features: [
+      'Subdomain Edge Routing (x-tenant)',
+      '10,000-Run Monte Carlo Simulator',
+      'Svix Cryptographic Webhook Audit',
+      'Immutable audit_logs Ledger',
+    ],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Neon PostgreSQL', 'Drizzle ORM', 'Clerk Auth'],
+    image: '/projects/finpulse.png',
+    domain: 'finpulse-saas-five.vercel.app',
+    live: 'https://finpulse-saas-five.vercel.app/',
+    github: 'https://github.com/grvd5678',
+  },
+  {
+    title: 'ShopHub',
+    category: 'Systems',
+    typeLabel: 'REAL-TIME E-COMMERCE & REDIS',
+    badgeLabel: 'DISTRIBUTED PLATFORM',
+    desc: 'Production MERN e-commerce platform with 40+ RESTful endpoints, Docker multi-container orchestration (Mongo, Redis, API, Nginx), Socket.io group shopping, and sub-5ms Redis 7 caching.',
+    features: [
+      'Sub-5ms Redis 7 Cache-Aside',
+      'Socket.io Multiplayer Cart Sync',
+      'Stripe & Razorpay Webhooks',
+      'GitHub Actions CI/CD Pipeline',
+    ],
+    tech: ['React 18', 'Node.js', 'Express.js 5', 'Redis 7', 'MongoDB Atlas', 'Docker', 'Nginx'],
+    image: '/projects/shophub.png',
+    domain: 'ecommerce-frontend-l3zz.onrender.com',
+    live: 'https://ecommerce-frontend-l3zz.onrender.com/',
+    github: 'https://github.com/grvd5678/E-Commerce',
+  },
+  {
+    title: 'NexusGraph',
+    category: 'AI & Graph',
+    typeLabel: 'AUTONOMOUS ENGINEERING BRAIN',
+    badgeLabel: 'GRAPH INTELLIGENCE',
+    desc: 'Graph-powered engineering intelligence platform on FalkorDB unifying architectural decisions, microservices, and incident post-mortems into a multi-tenant property graph with <1ms Cypher queries.',
+    features: [
+      '<1ms Multi-Hop Cypher Queries',
+      'PageRank & ShortestPath Analysis',
+      '3-Agent Gemini Orchestration',
+      'Outage Blast Radius Mapping',
+    ],
+    tech: ['Next.js 15', 'FastAPI', 'Python', 'FalkorDB', 'Docker', 'Google Gemini API'],
+    image: '/projects/nexusgraph.png',
+    domain: 'nexusgraph-omega.vercel.app',
+    live: 'https://nexusgraph-omega.vercel.app/',
+    github: 'https://github.com/grvd5678',
+  },
+  {
+    title: 'VoiceSprint',
+    category: 'AI & Graph',
+    typeLabel: 'VOICE-DRIVEN AGILE KANBAN',
+    badgeLabel: 'VOICE AI WORKFLOW',
+    desc: 'Real-time voice-driven Agile Kanban board combining Wispr Flow dictation, Gemini strict JSON parsing, and bi-directional Socket.io room synchronization with GitHub Issues & Linear export.',
+    features: [
+      'Zero-Refresh Socket.io Sync',
+      'Gemini Strict JSON Parsing',
+      'GitHub Issues & Linear Export',
+      'Drag-and-Drop Sprint Board',
+    ],
+    tech: ['React 19', 'Node.js', 'Socket.io', 'MongoDB', 'Google Gemini API', 'Tailwind CSS'],
+    image: '/projects/voicesprint.png',
+    domain: 'voicesprint.vercel.app',
+    live: 'https://github.com/grvd5678',
+    github: 'https://github.com/grvd5678',
+  },
+];
 
 const Projects = () => {
-  const [ref, isVisible] = useScrollAnimation();
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  const projects = [
-    {
-      title: "FinPulse SaaS",
-      subtitle: "Multi-Tenant FinTech Platform — Next.js 16, React 19, Neon, Drizzle",
-      category: "Full-Stack & SaaS",
-      featured: true,
-      desc: "Architected an enterprise multi-tenant FinTech SaaS using Next.js 16 App Router, React 19 Server Components/Actions, and Neon serverless PostgreSQL with Drizzle ORM ($0 idle infrastructure costs). Implemented subdomain-level edge routing (middleware.ts) injecting isolated tenant branding (x-tenant), cryptographically verified Clerk webhooks (Svix), an immutable audit ledger (audit_logs), and a real-time macroeconomic shock simulator (Monte Carlo stress testing).",
-      tech: [
-        "Next.js 16",
-        "React 19",
-        "Neon PostgreSQL",
-        "Drizzle ORM",
-        "Clerk Auth",
-        "Svix Webhooks",
-        "Tailwind CSS",
-      ],
-      year: "2026",
-      link: "https://finpulse-saas-five.vercel.app/",
-    },
-    {
-      title: "ShopHub",
-      subtitle: "Real-Time E-Commerce & Redis Platform — React 18, Node.js, Socket.io, Redis, Mongo",
-      category: "Full-Stack & SaaS",
-      featured: true,
-      desc: "Engineered a production MERN e-commerce platform with 40+ RESTful endpoints, 8 Mongoose schemas with TLS auto-detection, and Docker multi-container orchestration (Mongo, Redis, API, Nginx). Built collaborative group shopping via Socket.io room state sync and a Redis 7 cache-aside layer delivering sub-5ms read latencies with auto-invalidation; integrated Stripe & Razorpay payments with webhook validation and Web Speech API voice commerce.",
-      tech: [
-        "React 18",
-        "Node.js",
-        "Socket.io",
-        "Redis 7",
-        "MongoDB",
-        "Docker",
-        "Stripe",
-        "Razorpay",
-      ],
-      year: "2026",
-      link: "https://ecommerce-frontend-l3zz.onrender.com/",
-    },
-    {
-      title: "NexusGraph",
-      subtitle: "Autonomous Engineering Brain & Graph — Next.js 15, FastAPI, FalkorDB, Docker",
-      category: "GenAI & Systems",
-      featured: true,
-      desc: "Built an engineering intelligence platform on FalkorDB connecting decisions, microservices, and incident post-mortems into a property graph with a 3-agent orchestration system (Archivist, Guardian, Commander). Authored multi-hop Cypher queries (*1..5 hops) and graph algorithms (algo.pageRank, shortestPath) executing in <1 ms to compute outage blast radius, dependency bottlenecks, and autonomous task creation.",
-      tech: [
-        "Next.js 15",
-        "FastAPI",
-        "FalkorDB",
-        "Docker",
-        "Cypher Queries",
-        "Graph Algorithms",
-        "Python",
-      ],
-      year: "2026",
-      link: "https://nexusgraph-omega.vercel.app/",
-    },
-    {
-      title: "VoiceSprint",
-      subtitle: "Voice-Driven Agile Kanban Platform — React 19, Node.js, Socket.io, Gemini",
-      category: "GenAI & Systems",
-      featured: true,
-      desc: "Developed an Agile sprint intake platform integrating Wispr Flow voice dictation (Alt+V) and Google Gemini API for strict JSON parsing into structured P0-P3 tickets with auto-generated markdown specs. Synchronized an interactive drag-and-drop Kanban board in real time across team members using Socket.io bi-directional event broadcasts with zero page refreshes.",
-      tech: [
-        "React 19",
-        "Node.js",
-        "Socket.io",
-        "Google Gemini API",
-        "Tailwind CSS",
-        "Wispr Flow",
-      ],
-      year: "2026",
-      link: "https://voicesprint.onrender.com/",
-    },
-    {
-      title: "Big Data & Hadoop Storage System",
-      subtitle: "Distributed Big Data Storage & Cluster Operations (NIELIT)",
-      category: "GenAI & Systems",
-      featured: false,
-      desc: "Engineered scalable distributed storage architectures using Hadoop HDFS, Spark, and Hive on Linux virtual clusters. Implemented MapReduce workflows, distributed query processing, and applied storage operations over large-scale datasets.",
-      tech: ["Hadoop", "HDFS", "Apache Spark", "Apache Hive", "Linux", "Distributed Systems"],
-      year: "2026",
-      link: null,
-    },
-  ];
-
-  const categories = ["All", "Full-Stack & SaaS", "GenAI & Systems"];
-
-  const filteredProjects =
-    activeCategory === "All"
+  const filtered =
+    activeCategory === 'All'
       ? projects
-      : projects.filter((project) => project.category === activeCategory);
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          ref={ref}
-          className={`transition-all duration-1000 transform ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-          }`}
-        >
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase tracking-widest inline-flex items-center gap-1.5 mb-3">
-              <FolderGit2 size={13} /> Portfolio Showcase
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-              Featured <span className="text-gradient">Projects</span>
-            </h2>
-            <div className="w-20 h-1.5 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto rounded-full mb-6"></div>
-            <p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-              Production full-stack platforms, knowledge graphs, and real-time systems architected with modern cloud ecosystems.
-            </p>
-          </div>
+    <div className="max-w-7xl mx-auto w-full">
+      {/* Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p className="text-xs font-mono tracking-[0.22em] uppercase text-[#22d3ee] mb-3">
+            03 — FEATURED WORK
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-white leading-none">
+            FEATURED <span className="text-[#22d3ee]">PROJECTS.</span>
+          </h2>
+          <p className="text-sm text-gray-400 mt-3 max-w-xl font-light">
+            Selected production platforms, distributed caching architectures, and AI graph systems engineered from scratch.
+          </p>
+        </div>
 
-          {/* Morphing Tabs Filter */}
-          <div className="mb-12">
-            <MorphingTabs
-              tabs={categories}
-              activeTab={activeCategory}
-              onChange={setActiveCategory}
-            />
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {filteredProjects.map((project, index) => (
-              <TiltCard key={index} maxTilt={5}>
-                <div className="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between h-full group hover:border-cyan-500/40 relative">
-                  <div>
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <span className="text-xs font-mono text-cyan-400 mb-1 block">
-                          {project.year} • {project.category}
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-bold group-hover:text-cyan-400 transition-colors">
-                          {project.title}
-                        </h3>
-                      </div>
-                      {project.featured && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                          <Sparkles size={11} /> Featured
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs font-medium text-purple-300/90 mb-3">
-                      {project.subtitle}
-                    </p>
-
-                    <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6">
-                      {project.desc}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {project.tech.map((t, i) => (
-                        <span
-                          key={i}
-                          className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/[0.04] text-gray-300 border border-white/10"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                      {project.link ? (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-xs sm:text-sm font-semibold transition-colors"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink size={14} />
-                        </a>
-                      ) : (
-                        <span className="text-xs text-gray-500 font-mono">
-                          Architecture Verified
-                        </span>
-                      )}
-
-                      <a
-                        href="https://github.com/grvd5678"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors"
-                      >
-                        GitHub Repo →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
+        {/* Category Pills */}
+        <div className="flex flex-wrap gap-2">
+          {projectCategories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
+                  active
+                    ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'
+                    : 'border-white/[0.1] bg-[#0a0a0a] text-gray-400 hover:text-white hover:border-white/25'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
-    </section>
+
+      {/* Alternating Zig-Zag Project Showcases */}
+      <div className="space-y-20 sm:space-y-28">
+        {filtered.map((project, idx) => {
+          const isReversed = idx % 2 === 1;
+          return (
+            <div
+              key={project.title}
+              className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            >
+              {/* Device / Browser Mockup Side */}
+              <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                <div className="relative group rounded-2xl bg-[#0a0a0a] border border-white/[0.1] hover:border-[#22d3ee]/45 p-3 sm:p-4 transition-all duration-300 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]">
+                  {/* Browser Top Bar */}
+                  <div className="flex items-center justify-between px-3 py-2 mb-2.5 rounded-lg bg-[#050505] border border-white/[0.06]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#22d3ee]/70" />
+                    </div>
+                    <span className="text-[10px] font-mono text-gray-400 truncate max-w-[200px] sm:max-w-xs">
+                      {project.domain}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#22d3ee]">HTTPS</span>
+                  </div>
+
+                  {/* Screenshot */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#050505] border border-white/[0.06]">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent" />
+
+                    {/* Bottom-Right Type Badge */}
+                    <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-[#22d3ee]/40 text-[10px] font-mono tracking-[0.16em] uppercase text-[#22d3ee]">
+                      {project.badgeLabel}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Project Details Side */}
+              <div className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'} space-y-5`}>
+                <div>
+                  <p className="text-[11px] font-mono tracking-[0.22em] uppercase text-[#22d3ee] mb-2">
+                    {project.typeLabel}
+                  </p>
+                  <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    {project.title}<span className="text-[#22d3ee]">.</span>
+                  </h3>
+                </div>
+
+                <p className="text-sm text-gray-300 leading-relaxed font-light">
+                  {project.desc}
+                </p>
+
+                {/* 2-Column Cyan-Bulleted Features */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {project.features.map((feat) => (
+                    <div key={feat} className="flex items-center gap-2.5 text-xs text-gray-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee] shrink-0" />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Built With Tech Pills */}
+                <div className="pt-2">
+                  <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-gray-500 mb-2.5">
+                    BUILT WITH
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-3 py-1 rounded-full bg-[#0a0a0a] border border-white/[0.1] text-[11px] font-mono text-gray-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Pill Buttons */}
+                <div className="flex flex-wrap items-center gap-3 pt-3">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0a0a0a] border border-white/[0.14] hover:border-[#22d3ee]/60 text-xs font-mono tracking-wider uppercase text-white transition-all hover:-translate-y-0.5"
+                  >
+                    <Github size={14} />
+                    <span>VIEW ON GITHUB</span>
+                    <ArrowUpRight size={14} className="text-[#22d3ee]" />
+                  </a>
+
+                  {project.live && project.live !== project.github && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#22d3ee] hover:bg-cyan-300 text-black text-xs font-mono font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5 shadow-[0_0_20px_rgba(34,211,238,0.25)]"
+                    >
+                      <span>LIVE PROJECT</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 };
 

@@ -1,82 +1,120 @@
-import { User, Code2, Sparkles, Cloud, Database } from 'lucide-react';
-import FlipCard from '../components/FlipCard';
+import { Code2, Cloud, Network } from 'lucide-react';
+import CountUp from '../components/CountUp';
 
 const stats = [
-  { value: "1000", label: "AWS CCP Score (/1000)" },
-  { value: "3 PRs", label: "Merged Open Source" },
-  { value: "<1ms", label: "Graph Query Latency" },
-  { value: "7.56", label: "B.Tech CSE • MAKAUT" },
+  { target: 1000, suffix: '/1000', label: 'AWS CCP Score' },
+  { target: 3, suffix: ' PRs', label: 'Merged Open Source' },
+  { target: 40, suffix: '+', label: 'RESTful Endpoints' },
+  { target: 1, suffix: 'ms', label: 'Graph Query Latency' },
+];
+
+const focusCards = [
+  {
+    num: '01',
+    label: 'FOCUS',
+    title: 'FULL-STACK SAAS',
+    desc: 'Next.js 16, React 19, TypeScript, Node.js & multi-tenant PostgreSQL architectures.',
+    icon: <Code2 size={18} className="text-[#22d3ee]" />,
+  },
+  {
+    num: '02',
+    label: 'FOCUS',
+    title: 'CLOUD & DEVOPS',
+    desc: 'AWS (ECS, EC2, S3, VPC, IAM), Docker Compose, Nginx & GitHub Actions CI/CD.',
+    icon: <Cloud size={18} className="text-[#22d3ee]" />,
+  },
+  {
+    num: '03',
+    label: 'FOCUS',
+    title: 'AI & GRAPH SYSTEMS',
+    desc: 'FastAPI, FalkorDB Cypher graphs, Gemini orchestration & real-time Socket.io.',
+    icon: <Network size={18} className="text-[#22d3ee]" />,
+  },
 ];
 
 const About = () => {
   return (
-    <div className="w-full h-full flex flex-col justify-center max-w-6xl mx-auto px-4 sm:px-6 py-6">
-      {/* Header */}
-      <div className="mb-6 sm:mb-8 border-b border-white/10 pb-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-purple-300 border border-purple-500/20 mb-2">
-          <User size={13} /> Professional Profile
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-          About <span className="text-gradient">Gourav Das</span>
-        </h2>
-        <p className="text-xs sm:text-sm text-gray-400 mt-1">
-          Full-Stack Software Engineer • Next.js 16, React 19, Node.js & AWS Certified Cloud Practitioner.
-        </p>
-      </div>
-
-      {/* Main Grid: Narrative & Stats on Left, 3D FlipCard on Right */}
-      <div className="grid lg:grid-cols-12 gap-8 items-center">
-        {/* Narrative & Stats (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-          <div className="space-y-3.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
-            <p>
-              I am a <strong>Full-Stack Software Engineer</strong> specializing in Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI, Django), with hands-on experience architecting distributed cloud applications, real-time WebSocket collaboration engines, and multi-tenant SaaS platforms.
+    <div className="max-w-7xl mx-auto w-full">
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Left Column: Eyebrow + Stacked Display Heading + Metrics */}
+        <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-white/[0.1] flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-mono tracking-[0.22em] uppercase text-[#22d3ee] mb-4">
+              01 — ABOUT ME
             </p>
-            <p>
-              My engineering work includes architecting <strong>ShopHub</strong> (production MERN e-commerce with sub-5ms Redis 7 caching & GitHub Actions CI/CD), <strong>FinPulse SaaS</strong> (multi-tenant serverless PostgreSQL with Next.js 16 App Router & Drizzle), <strong>VoiceSprint</strong> (Gemini voice Kanban with GitHub Issues & Linear Markdown export), and <strong>NexusGraph</strong> (FalkorDB property graph with &lt;1ms Cypher queries).
-            </p>
-            <p>
-              I am also an active <strong>Open Source Contributor</strong> with merged PRs in <strong>Flint</strong>, <strong>Clipy</strong>, and <strong>District Social</strong>, and an <strong>AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai).
-            </p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white leading-[0.95]">
+              GET TO
+              <br />
+              KNOW <span className="text-[#22d3ee]">ME.</span>
+            </h2>
           </div>
 
-          {/* Stats Dashboard Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            {stats.map((stat, idx) => (
+          {/* 2x2 Metrics Grid */}
+          <div className="grid grid-cols-2 gap-3 mt-10">
+            {stats.map((stat) => (
               <div
-                key={idx}
-                className="p-3 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-md flex flex-col items-center text-center hover:border-purple-500/30 transition-colors"
+                key={stat.label}
+                className="p-4 rounded-xl bg-[#0a0a0a] border border-white/[0.08] hover:border-[#22d3ee]/40 transition-colors"
               >
-                <span className="text-xl sm:text-2xl font-extrabold text-white font-mono">
-                  {stat.value}
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-purple-300/80 font-medium mt-0.5 leading-tight">
+                <div className="text-2xl sm:text-3xl font-black text-white font-mono">
+                  <CountUp target={stat.target} decimals={0} suffix={stat.suffix} />
+                </div>
+                <p className="text-[11px] font-mono text-gray-400 mt-1 uppercase tracking-wider">
                   {stat.label}
-                </span>
+                </p>
               </div>
             ))}
           </div>
-
-          {/* Core Strengths Badges */}
-          <div className="flex flex-wrap gap-2 pt-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.04] text-gray-300 border border-white/10">
-              <Code2 size={12} className="text-cyan-400" /> Next.js 16 & React 19
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.04] text-gray-300 border border-white/10">
-              <Sparkles size={12} className="text-purple-400" /> Redis 7 & WebSockets
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.04] text-gray-300 border border-white/10">
-              <Cloud size={12} className="text-amber-400" /> AWS Certified Cloud Practitioner
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.04] text-gray-300 border border-white/10">
-              <Database size={12} className="text-cyan-400" /> FalkorDB & PostgreSQL
-            </span>
-          </div>
         </div>
 
-        {/* 3D FlipCard (5 cols) */}
-        <div className="lg:col-span-5 flex justify-center items-center">
-          <FlipCard />
+        {/* Right Column: WHO I AM + Bio + 3 Compact Focus Cards */}
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div>
+            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-[#22d3ee] mb-3">
+              WHO I AM
+            </p>
+            <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug mb-4">
+              Full-Stack Software Engineer building production cloud apps, real-time engines &amp; graph intelligence.
+            </h3>
+            <div className="space-y-3.5 text-sm text-gray-300 leading-relaxed font-light">
+              <p>
+                I specialize in <strong className="text-white font-medium">Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI, Django)</strong>, with hands-on experience architecting distributed cloud applications, WebSocket collaboration engines, and multi-tenant SaaS platforms.
+              </p>
+              <p>
+                My engineering work spans <strong className="text-white font-medium">ShopHub</strong> (MERN e-commerce with sub-5ms Redis 7 caching), <strong className="text-white font-medium">FinPulse SaaS</strong> (serverless PostgreSQL &amp; Drizzle ORM), <strong className="text-white font-medium">VoiceSprint</strong> (Gemini voice Kanban), and <strong className="text-white font-medium">NexusGraph</strong> (FalkorDB property graph with &lt;1ms Cypher queries).
+              </p>
+              <p>
+                I&apos;m also an active <strong className="text-white font-medium">Open Source Contributor</strong> with merged PRs in Flint, Clipy, and District Social, and an <strong className="text-white font-medium">AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai).
+              </p>
+            </div>
+          </div>
+
+          {/* 3-Column Compact Focus Cards */}
+          <div className="grid sm:grid-cols-3 gap-3.5 pt-4">
+            {focusCards.map((card) => (
+              <div
+                key={card.num}
+                className="p-4 rounded-xl bg-[#0a0a0a] border border-white/[0.08] hover:border-[#22d3ee]/45 transition-all duration-300 group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-mono tracking-[0.2em] text-[#22d3ee]">
+                      {card.num} — {card.label}
+                    </span>
+                    <div className="p-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] group-hover:border-[#22d3ee]/30 transition-colors">
+                      {card.icon}
+                    </div>
+                  </div>
+                  <h4 className="text-xs font-bold tracking-wider uppercase text-white mb-1.5">
+                    {card.title}
+                  </h4>
+                  <p className="text-xs text-gray-400 leading-relaxed font-light">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
