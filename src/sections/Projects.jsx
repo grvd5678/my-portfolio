@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 const projectCategories = ['All', 'Web & SaaS', 'AI & Graph', 'Systems'];
 
@@ -109,7 +110,10 @@ const Projects = () => {
             return (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setActiveCategory(cat);
+                }}
                 className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
                   active
                     ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'

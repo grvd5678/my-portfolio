@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Eye, ShieldCheck } from 'lucide-react';
 import CertificateModal from '../components/CertificateModal';
+import { soundEngine } from '../utils/sound';
 
 const filterTabs = ['All', 'Open Source', 'Experience & Training', 'Certifications'];
 
@@ -132,7 +133,10 @@ const Experience = () => {
             return (
               <button
                 key={tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setActiveTab(tab);
+                }}
                 className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
                   active
                     ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'

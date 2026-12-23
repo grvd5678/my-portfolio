@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Cpu, Layers, Network, ShieldCheck, Sparkles } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 import {
   SiDjango,
   SiDocker,
@@ -94,7 +95,10 @@ const Skills = ({ onNavigateSlide }) => {
             return (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setActiveCategory(cat);
+                }}
                 className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
                   active
                     ? 'border-[#22d3ee] bg-[#22d3ee]/10 text-[#22d3ee]'
@@ -116,8 +120,14 @@ const Skills = ({ onNavigateSlide }) => {
           return (
             <button
               key={skill.name}
-              onClick={() => setSelectedSkill(skill)}
-              onMouseEnter={() => setSelectedSkill(skill)}
+              onClick={() => {
+                soundEngine.playClick();
+                setSelectedSkill(skill);
+              }}
+              onMouseEnter={() => {
+                soundEngine.playHover();
+                setSelectedSkill(skill);
+              }}
               className={`group p-3.5 rounded-xl bg-[#0a0a0a] border transition-all duration-200 flex flex-col items-center justify-center gap-2.5 aspect-square text-center ${
                 isSelected
                   ? 'border-[#22d3ee]/70 bg-[#22d3ee]/[0.06] shadow-[0_0_20px_rgba(34,211,238,0.12)]'

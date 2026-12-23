@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import CyberBackground from './components/CyberBackground';
 import Navbar from './layout/Navbar';
 import Footer from './layout/Footer';
-import Loader from './components/Loader';
+import EntryGate from './components/EntryGate';
+import { soundEngine } from './utils/sound';
 
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -22,6 +23,16 @@ const SECTION_IDS = [
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const toggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      soundEngine.setMuted(!next);
+      if (next) soundEngine.playClick();
+      return next;
+    });
+  }, []);
 
   const goToSlide = useCallback((index) => {
     const id = SECTION_IDS[index];
@@ -61,9 +72,14 @@ function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050505] text-gray-100">
-      <Loader />
+      <EntryGate onEnter={(withSound) => setSoundEnabled(withSound)} />
       <CyberBackground />
-      <Navbar currentSlide={currentSlide} onSelectSlide={goToSlide} />
+      <Navbar
+        currentSlide={currentSlide}
+        onSelectSlide={goToSlide}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
+      />
 
       <main className="relative z-10 w-full">
         <section id="hero" className="min-h-[100svh] w-full flex items-center justify-center pt-20">

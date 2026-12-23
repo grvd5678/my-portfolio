@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Download, Volume2, VolumeX } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 const navItems = [
   { label: 'Home', slideIndex: 0 },
@@ -10,10 +11,11 @@ const navItems = [
   { label: 'Contact', slideIndex: 5 },
 ];
 
-const Navbar = ({ currentSlide = 0, onSelectSlide }) => {
+const Navbar = ({ currentSlide = 0, onSelectSlide, soundEnabled = true, onToggleSound }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleNavClick = (slideIndex) => {
+    soundEngine.playClick();
     if (onSelectSlide) {
       onSelectSlide(slideIndex);
     }
@@ -52,11 +54,25 @@ const Navbar = ({ currentSlide = 0, onSelectSlide }) => {
           })}
         </nav>
 
-        {/* Right: Download CV Pill + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Right: Sound Toggle + Download CV Pill + Mobile Toggle */}
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={onToggleSound}
+            aria-label={soundEnabled ? 'Mute UI sounds' : 'Enable UI sounds'}
+            title={soundEnabled ? 'Sound On' : 'Sound Off'}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-200 ${
+              soundEnabled
+                ? 'bg-[#22d3ee]/10 border-[#22d3ee]/40 text-[#22d3ee]'
+                : 'bg-[#0a0a0a] border-white/[0.12] text-gray-400 hover:text-white'
+            }`}
+          >
+            {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
+
           <a
             href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
             download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+            onClick={() => soundEngine.playClick()}
             className="hidden sm:inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0a0a0a] border border-white/[0.14] hover:border-[#22d3ee]/60 text-xs font-semibold text-white tracking-wide transition-all duration-300 hover:shadow-[0_0_16px_rgba(34,211,238,0.2)]"
           >
             <span className="w-2 h-2 rounded-full bg-[#22d3ee] glow-dot" />
