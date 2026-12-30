@@ -3,7 +3,7 @@ import CountUp from '../components/CountUp';
 
 const stats = [
   { target: 1000, suffix: '/1000', label: 'AWS CCP Score' },
-  { target: 3, suffix: ' PRs', label: 'Merged Open Source' },
+  { target: 8, suffix: ' PRs', label: 'Merged Open Source' },
   { target: 40, suffix: '+', label: 'RESTful Endpoints' },
   { target: 1, suffix: 'ms', label: 'Graph Query Latency' },
 ];

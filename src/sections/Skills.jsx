@@ -32,7 +32,7 @@ const categories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & DevOps', 
 const skillsList = [
   { name: 'Next.js 16', Icon: SiNextdotjs, color: '#ffffff', category: 'Frontend', project: 'FinPulse SaaS & NexusGraph', impact: 'Multi-tenant edge middleware, Server Components & Actions with zero cold bloat.' },
   { name: 'React 19', Icon: SiReact, color: '#61DAFB', category: 'Frontend', project: 'FinPulse, ShopHub & VoiceSprint', impact: 'Real-time drag-and-drop Kanban, collaborative carts & Server Actions.' },
-  { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6', category: 'Frontend', project: 'Open Source & FinPulse', impact: '3 merged OSS PRs (100% test coverage across 3,111 tests) and strict type safety.' },
+  { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6', category: 'Frontend', project: 'Open Source & FinPulse', impact: '8 merged OSS PRs (100% test coverage across 3,111 tests) and strict type safety.' },
   { name: 'Tailwind v4', Icon: SiTailwindcss, color: '#06B6D4', category: 'Frontend', project: 'All Web Platforms', impact: 'Responsive design systems, dark-mode glassmorphism & zero-runtime CSS.' },
   { name: 'HTML5 / CSS3', Icon: SiHtml5, color: '#E34F26', category: 'Frontend', project: 'Web Core', impact: 'Semantic accessibility, custom keyframe animations & modern grid layouts.' },
   { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E', category: 'Frontend', project: 'ShopHub & VoiceSprint', impact: 'ES6+ async patterns, Web Speech API & event-driven client state.' },
