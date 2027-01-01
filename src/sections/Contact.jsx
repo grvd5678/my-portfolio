@@ -116,7 +116,7 @@ const Contact = () => {
           <div className="p-4 rounded-xl bg-[#0a0a0a] border border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs text-gray-300">
               <span className="w-2 h-2 rounded-full bg-[#22d3ee] glow-dot" />
-              <span>Open to immediate relocation (BLR, Noida, BOM)</span>
+              <span>Open to immediate relocation (BLR, Noida, BOM, PNQ)</span>
             </div>
             <div className="flex items-center gap-2">
               <a

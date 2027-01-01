@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Cpu, Layers, Network, ShieldCheck, Sparkles } from 'lucide-react';
-import { soundEngine } from '../utils/sound';
+import { ArrowUpRight, Cpu, GitBranch, Layers, Network, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import {
   SiDjango,
   SiDocker,
@@ -17,49 +16,56 @@ import {
   SiNginx,
   SiNodedotjs,
   SiPostgresql,
+  SiPydantic,
   SiPython,
   SiReact,
   SiRedis,
   SiSocketdotio,
+  SiSqlite,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
 } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
+import { soundEngine } from '../utils/sound';
 
 const categories = ['All', 'Frontend', 'Backend', 'Database', 'Cloud & DevOps', 'Core CS'];
 
 const skillsList = [
-  { name: 'Next.js 16', Icon: SiNextdotjs, color: '#ffffff', category: 'Frontend', project: 'FinPulse SaaS & NexusGraph', impact: 'Multi-tenant edge middleware, Server Components & Actions with zero cold bloat.' },
-  { name: 'React 19', Icon: SiReact, color: '#61DAFB', category: 'Frontend', project: 'FinPulse, ShopHub & VoiceSprint', impact: 'Real-time drag-and-drop Kanban, collaborative carts & Server Actions.' },
-  { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6', category: 'Frontend', project: 'Open Source & FinPulse', impact: '8 merged OSS PRs (100% test coverage across 3,111 tests) and strict type safety.' },
-  { name: 'Tailwind v4', Icon: SiTailwindcss, color: '#06B6D4', category: 'Frontend', project: 'All Web Platforms', impact: 'Responsive design systems, dark-mode glassmorphism & zero-runtime CSS.' },
+  { name: 'Next.js 16', Icon: SiNextdotjs, color: '#ffffff', category: 'Frontend', project: 'FastMCP Control Center & FinPulse', impact: 'Multi-tenant edge middleware, App Router, Server Components & Actions with zero cold bloat.' },
+  { name: 'React 19', Icon: SiReact, color: '#61DAFB', category: 'Frontend', project: 'Krikbuzz Live & FinPulse SaaS', impact: 'Real-time match centre UI, Server Actions, PWA offline scorecard caching & Web Push.' },
+  { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6', category: 'Frontend', project: 'Krikbuzz Live & Open Source', impact: '8 merged OSS PRs (100% test coverage across 3,111 tests) and strict end-to-end type safety.' },
+  { name: 'React Flow', Icon: GitBranch, color: '#FF0072', category: 'Frontend', project: 'Enterprise FastMCP Server', impact: 'Interactive blast-radius & AWS IAM dependency graphs in the Next.js 16 Security Control Center.' },
+  { name: 'Tailwind v4', Icon: SiTailwindcss, color: '#06B6D4', category: 'Frontend', project: 'FinPulse SaaS & All Web Apps', impact: 'Responsive design systems, dark-mode glassmorphism & zero-runtime CSS.' },
   { name: 'HTML5 / CSS3', Icon: SiHtml5, color: '#E34F26', category: 'Frontend', project: 'Web Core', impact: 'Semantic accessibility, custom keyframe animations & modern grid layouts.' },
-  { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E', category: 'Frontend', project: 'ShopHub & VoiceSprint', impact: 'ES6+ async patterns, Web Speech API & event-driven client state.' },
+  { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E', category: 'Frontend', project: 'ShopHub & Web Core', impact: 'ES6+ async patterns, Web Speech API & event-driven client state.' },
 
-  { name: 'Node.js', Icon: SiNodedotjs, color: '#339933', category: 'Backend', project: 'ShopHub & Open Source', impact: '40+ RESTful endpoints, Socket.io event buses & merged Vitest CLI/API PRs.' },
-  { name: 'Express.js 5', Icon: SiExpress, color: '#ffffff', category: 'Backend', project: 'ShopHub & VoiceSprint', impact: 'Layered MVC architecture with JWT auth, rate limiting & Stripe/Razorpay webhooks.' },
-  { name: 'FastAPI', Icon: SiFastapi, color: '#009688', category: 'Backend', project: 'NexusGraph', impact: 'High-speed async Python APIs orchestrating FalkorDB traversals & Gemini.' },
-  { name: 'Django', Icon: SiDjango, color: '#44B78B', category: 'Backend', project: 'Teknowgrade Training', impact: 'Dynamic web apps, REST APIs, relational schemas & role-based access control.' },
-  { name: 'Socket.io', Icon: SiSocketdotio, color: '#ffffff', category: 'Backend', project: 'ShopHub & VoiceSprint', impact: 'Bi-directional room sync for multiplayer carts & zero-refresh Kanban boards.' },
-  { name: 'REST & JWT', Icon: ShieldCheck, color: '#22d3ee', category: 'Backend', project: 'ShopHub & FinPulse', impact: '40+ validated endpoints with Clerk/Svix cryptographic webhooks & RBAC.' },
+  { name: 'Node.js', Icon: SiNodedotjs, color: '#339933', category: 'Backend', project: 'Krikbuzz Live & ShopHub', impact: 'Native ws WebSocket hubs, 40+ RESTful endpoints, and merged Vitest CLI/API PRs.' },
+  { name: 'Express.js 5', Icon: SiExpress, color: '#ffffff', category: 'Backend', project: 'Krikbuzz Live & ShopHub', impact: 'Layered MVC APIs with JWT auth, Redis rate limiting (5 msgs/10s) & payment webhooks.' },
+  { name: 'FastMCP', Icon: Terminal, color: '#22d3ee', category: 'Backend', project: 'Enterprise FastMCP Server', impact: 'Async MCP server (stdio & SSE) with 13 tools, lifespan Redis/HTTPX pools & pure ASGI Bearer auth.' },
+  { name: 'FastAPI', Icon: SiFastapi, color: '#009688', category: 'Backend', project: 'NexusGraph', impact: 'High-speed async Python APIs orchestrating FalkorDB traversals & Gemini workflows.' },
+  { name: 'Pydantic v2', Icon: SiPydantic, color: '#E92063', category: 'Backend', project: 'Enterprise FastMCP Server', impact: 'Strict runtime schema validation, tool I/O contracts & structured security guardrails.' },
+  { name: 'Django', Icon: SiDjango, color: '#44B78B', category: 'Backend', project: 'Teknowgrade & openIMIS OSS', impact: 'Dynamic web apps, typed FHIR R4 query filters, relational schemas & RBAC.' },
+  { name: 'WebSockets', Icon: SiSocketdotio, color: '#ffffff', category: 'Backend', project: 'Krikbuzz Live & ShopHub', impact: 'Native ws (/ws?matchId&since) pub/sub pre-subscription, DB replay & seq deduplication.' },
+  { name: 'REST & JWT', Icon: ShieldCheck, color: '#22d3ee', category: 'Backend', project: 'FastMCP & FinPulse SaaS', impact: 'Pure ASGI Bearer auth, Clerk/Svix cryptographic webhooks & role-based access control.' },
 
-  { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1', category: 'Database', project: 'FinPulse SaaS', impact: 'Neon serverless Postgres with Drizzle ORM migrations & tenant isolation.' },
-  { name: 'Redis 7', Icon: SiRedis, color: '#DC382D', category: 'Database', project: 'ShopHub E-Commerce', impact: 'Cache-aside layer delivering sub-5ms read latencies with auto-invalidation.' },
-  { name: 'FalkorDB', Icon: Network, color: '#22d3ee', category: 'Database', project: 'NexusGraph', impact: 'Multi-hop Cypher queries (*1..5 hops) in <1ms for microservice blast radius.' },
+  { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1', category: 'Database', project: 'Krikbuzz Live & FinPulse SaaS', impact: 'Neon serverless Postgres with Drizzle ORM migrations, DB replay & tenant isolation.' },
+  { name: 'Redis 7', Icon: SiRedis, color: '#DC382D', category: 'Database', project: 'Krikbuzz Live, FastMCP & ShopHub', impact: 'Sub-5ms cache-aside, pub/sub match state & sliding-window rate limiting (5 msgs/10s).' },
+  { name: 'FalkorDB', Icon: Network, color: '#22d3ee', category: 'Database', project: 'Enterprise FastMCP & NexusGraph', impact: 'Multi-hop Cypher queries (*1..5 hops) in <1ms for AWS outage blast-radius & MITRE graphs.' },
   { name: 'MongoDB', Icon: SiMongodb, color: '#47A248', category: 'Database', project: 'ShopHub & VoiceSprint', impact: '8 Mongoose schemas with TLS auto-detection & compound indexing.' },
-  { name: 'Drizzle ORM', Icon: SiDrizzle, color: '#C5F74F', category: 'Database', project: 'FinPulse SaaS', impact: 'Type-safe SQL schemas with zero runtime overhead & automated migrations.' },
+  { name: 'Drizzle ORM', Icon: SiDrizzle, color: '#C5F74F', category: 'Database', project: 'Krikbuzz Live & FinPulse SaaS', impact: 'Type-safe SQL schemas with zero runtime overhead & automated migrations.' },
   { name: 'MySQL', Icon: SiMysql, color: '#4479A1', category: 'Database', project: 'Relational Systems', impact: 'Normalized relational schemas, ACID transactions & foreign-key validation.' },
+  { name: 'SQLite', Icon: SiSqlite, color: '#38bdf8', category: 'Database', project: 'Embedded & Local Testing', impact: 'Lightweight zero-config relational storage for rapid local testing & prototypes.' },
 
-  { name: 'AWS CCP', Icon: FaAws, color: '#FF9900', category: 'Cloud & DevOps', project: 'AWS Credential (1000/1000)', impact: 'Perfect 1000/1000 score. Core VPC, IAM, S3, EC2 & ECS Fargate mastery.' },
-  { name: 'Docker', Icon: SiDocker, color: '#2496ED', category: 'Cloud & DevOps', project: 'ShopHub & NexusGraph', impact: 'Multi-container Compose orchestration linking Mongo, Redis, Node & Nginx.' },
-  { name: 'Nginx', Icon: SiNginx, color: '#009639', category: 'Cloud & DevOps', project: 'ShopHub E-Commerce', impact: 'Reverse proxy, SSL termination, payload limits & static edge caching.' },
+  { name: 'AWS & Boto3', Icon: FaAws, color: '#FF9900', category: 'Cloud & DevOps', project: 'AWS CCP (1000/1000) & FastMCP', impact: 'Perfect 1000/1000 score + Boto3 IAM policy auditing, ECS Fargate, EC2, S3, VPC & CloudWatch.' },
+  { name: 'Docker', Icon: SiDocker, color: '#2496ED', category: 'Cloud & DevOps', project: 'FastMCP, NexusGraph & ShopHub', impact: 'Multi-container Compose orchestration linking Redis, FalkorDB, APIs & Nginx.' },
+  { name: 'Nginx', Icon: SiNginx, color: '#009639', category: 'Cloud & DevOps', project: 'Enterprise FastMCP & ShopHub', impact: 'Reverse proxy, SSE streaming support, SSL termination & rate-limited edge routing.' },
   { name: 'GitHub CI/CD', Icon: SiGithubactions, color: '#2088FF', category: 'Cloud & DevOps', project: 'ShopHub & Open Source', impact: 'Automated linting, Vitest coverage gates & zero-downtime deployments.' },
-  { name: 'Vercel/Render', Icon: SiVercel, color: '#ffffff', category: 'Cloud & DevOps', project: 'FinPulse & ShopHub', impact: 'Edge-hosted Next.js apps with automated previews & production SSL.' },
+  { name: 'Vercel/Render', Icon: SiVercel, color: '#ffffff', category: 'Cloud & DevOps', project: 'Krikbuzz Live & FinPulse SaaS', impact: 'Edge-hosted Next.js apps & Node/Python backends with automated previews.' },
 
-  { name: 'Python', Icon: SiPython, color: '#3776AB', category: 'Core CS', project: 'NexusGraph & Django', impact: 'Async backend services, graph algorithm orchestration & REST APIs.' },
+  { name: 'Python', Icon: SiPython, color: '#3776AB', category: 'Core CS', project: 'FastMCP, NexusGraph & OSS', impact: 'Python 3.11+ async servers, Pydantic v2, FastAPI, Django & Open Source PRs.' },
   { name: 'SQL & Cypher', Icon: SiGraphql, color: '#E10098', category: 'Core CS', project: 'FinPulse & NexusGraph', impact: 'Relational optimization & multi-hop graph traversals (PageRank, shortestPath).' },
-  { name: 'System Design', Icon: Layers, color: '#22d3ee', category: 'Core CS', project: 'Distributed Platforms', impact: 'Cache-aside patterns, multi-tenancy, event buses & fault-tolerant pipelines.' },
+  { name: 'System Design', Icon: Layers, color: '#22d3ee', category: 'Core CS', project: 'Distributed Platforms', impact: 'Cache-aside, pub/sub WebSocket replay, hybrid RRF RAG & multi-tenancy.' },
   { name: 'DSA & OOP', Icon: Cpu, color: '#38bdf8', category: 'Core CS', project: 'Core Engineering', impact: 'Strong algorithmic problem solving, DBMS & clean modular architecture.' },
 ];
 
@@ -84,7 +90,7 @@ const Skills = ({ onNavigateSlide }) => {
             TECHNICAL <span className="text-[#22d3ee]">SKILLS.</span>
           </h2>
           <p className="text-sm text-gray-400 mt-3 max-w-xl font-light">
-            Technologies and tools I use to architect scalable full-stack platforms, cloud infrastructure, and real-time systems.
+            Technologies and tools I use to architect scalable full-stack platforms, cloud security tools, and real-time systems.
           </p>
         </div>
 

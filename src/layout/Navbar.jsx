@@ -70,8 +70,8 @@ const Navbar = ({ currentSlide = 0, onSelectSlide, soundEnabled = true, onToggle
           </button>
 
           <a
-            href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
-            download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+            href="/GOURAV_DAS_Full_Stack_Engineer.pdf"
+            download="GOURAV_DAS_Full_Stack_Engineer.pdf"
             onClick={() => soundEngine.playClick()}
             className="hidden sm:inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0a0a0a] border border-white/[0.14] hover:border-[#22d3ee]/60 text-xs font-semibold text-white tracking-wide transition-all duration-300 hover:shadow-[0_0_16px_rgba(34,211,238,0.2)]"
           >
@@ -114,8 +114,8 @@ const Navbar = ({ currentSlide = 0, onSelectSlide, soundEnabled = true, onToggle
 
           <div className="pt-3 border-t border-white/10">
             <a
-              href="/Gourav_Das_Resume_SoftwareDev_ATS.pdf"
-              download="Gourav_Das_Resume_SoftwareDev_ATS.pdf"
+              href="/GOURAV_DAS_Full_Stack_Engineer.pdf"
+              download="GOURAV_DAS_Full_Stack_Engineer.pdf"
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#22d3ee] text-black text-xs font-bold tracking-wide"
             >
               <Download size={14} /> Download CV
