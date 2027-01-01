@@ -19,8 +19,8 @@ const projects = [
     ],
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Node.js', 'Express 5', 'WebSockets (ws)', 'PostgreSQL', 'Drizzle ORM', 'Redis 7', 'Gemini AI'],
     image: '/projects/krikbuzz.png',
-    domain: 'krikbuzz-live.vercel.app',
-    live: 'https://github.com/grvd5678/krikbuzz-live',
+    domain: 'krikbuzz-live-alpha.vercel.app',
+    live: 'https://krikbuzz-live-alpha.vercel.app/',
     github: 'https://github.com/grvd5678/krikbuzz-live',
   },
   {
@@ -38,7 +38,7 @@ const projects = [
     tech: ['Python 3.11+', 'FastMCP', 'Pydantic v2', 'Redis 7', 'FalkorDB', 'Boto3', 'Next.js 16', 'React Flow', 'Docker', 'Nginx'],
     image: '/projects/mcp%20server.png',
     domain: 'enterprise-mcp-server.vercel.app',
-    live: 'https://github.com/grvd5678/enterprise-mcp-server',
+    live: 'https://enterprise-mcp-server.vercel.app/',
     github: 'https://github.com/grvd5678/enterprise-mcp-server',
   },
   {
