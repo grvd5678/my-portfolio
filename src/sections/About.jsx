@@ -65,19 +65,6 @@ const About = () => {
               </div>
             ))}
           </div>
-
-          <a
-            href="https://github.com/grvd5678"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#0a0a0a] border border-white/[0.08] hover:border-[#22d3ee]/40 text-xs font-mono text-gray-300 hover:text-[#22d3ee] transition-colors"
-          >
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]" />
-              <span>348+ GitHub Contributions</span>
-            </span>
-            <span className="text-gray-500">github.com/grvd5678 ↗</span>
-          </a>
         </div>
 
         {/* Right Column: WHO I AM + Bio + 3 Compact Focus Cards */}
@@ -97,7 +84,7 @@ const About = () => {
                 My engineering work spans <strong className="text-white font-medium">Krikbuzz Live</strong> (native <code className="text-[#22d3ee]">ws</code> WebSocket cricket hub with Redis sliding-window rate limiting &amp; Gemini 2.5 Flash), <strong className="text-white font-medium">Enterprise FastMCP Server</strong> (async 13-tool MCP server with Next.js 16 &amp; React Flow IAM/MITRE control center), <strong className="text-white font-medium">NexusGraph</strong> (FalkorDB &lt;1ms Cypher queries), and <strong className="text-white font-medium">FinPulse SaaS</strong> (serverless PostgreSQL &amp; Drizzle ORM).
               </p>
               <p>
-                I&apos;m also an active <strong className="text-white font-medium">Open Source Contributor</strong> with 8 merged PRs (including Flint, Clipy, District Social, openIMIS &amp; Optics Framework), and an <strong className="text-white font-medium">AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai, Pune).
+                I&apos;m also an active <strong className="text-white font-medium">Open Source Contributor</strong> with 8 merged PRs (including Flint, Clipy, District Social, Buttress &amp; Smart Link Intelligence), and an <strong className="text-white font-medium">AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai, Pune).
               </p>
             </div>
           </div>
