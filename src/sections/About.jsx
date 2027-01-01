@@ -74,7 +74,7 @@ const About = () => {
               WHO I AM
             </p>
             <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug mb-4">
-              Full-Stack Software Engineer building production cloud apps, real-time engines &amp; graph intelligence.
+              Full-Stack Engineer building production cloud apps, real-time engines &amp; graph intelligence.
             </h3>
             <div className="space-y-3.5 text-sm text-gray-300 leading-relaxed font-light">
               <p>
