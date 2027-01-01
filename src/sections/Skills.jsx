@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Cpu, GitBranch, Layers, Network, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import {
-  SiDjango,
   SiDocker,
   SiDrizzle,
   SiExpress,
@@ -45,7 +44,6 @@ const skillsList = [
   { name: 'FastMCP', Icon: Terminal, color: '#22d3ee', category: 'Backend', project: 'Enterprise FastMCP Server', impact: 'Async MCP server (stdio & SSE) with 13 tools, lifespan Redis/HTTPX pools & pure ASGI Bearer auth.' },
   { name: 'FastAPI', Icon: SiFastapi, color: '#009688', category: 'Backend', project: 'NexusGraph', impact: 'High-speed async Python APIs orchestrating FalkorDB traversals & Gemini workflows.' },
   { name: 'Pydantic v2', Icon: SiPydantic, color: '#E92063', category: 'Backend', project: 'Enterprise FastMCP Server', impact: 'Strict runtime schema validation, tool I/O contracts & structured security guardrails.' },
-  { name: 'Django', Icon: SiDjango, color: '#44B78B', category: 'Backend', project: 'Teknowgrade & openIMIS OSS', impact: 'Dynamic web apps, typed FHIR R4 query filters, relational schemas & RBAC.' },
   { name: 'WebSockets', Icon: SiSocketdotio, color: '#ffffff', category: 'Backend', project: 'Krikbuzz Live & ShopHub', impact: 'Native ws (/ws?matchId&since) pub/sub pre-subscription, DB replay & seq deduplication.' },
   { name: 'REST & JWT', Icon: ShieldCheck, color: '#22d3ee', category: 'Backend', project: 'FastMCP & FinPulse SaaS', impact: 'Pure ASGI Bearer auth, Clerk/Svix cryptographic webhooks & role-based access control.' },
 

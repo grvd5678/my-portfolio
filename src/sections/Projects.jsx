@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, ArrowUpRight, Github, ShieldAlert } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { soundEngine } from '../utils/sound';
 
 const projectCategories = ['All', 'Web & SaaS', 'AI & Graph', 'Systems'];
@@ -18,10 +18,10 @@ const projects = [
       'PWA Offline Cache & Web Push',
     ],
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Node.js', 'Express 5', 'WebSockets (ws)', 'PostgreSQL', 'Drizzle ORM', 'Redis 7', 'Gemini AI'],
+    image: '/projects/krikbuzz.png',
     domain: 'krikbuzz-live.vercel.app',
-    live: 'https://github.com/grvd5678',
-    github: 'https://github.com/grvd5678',
-    previewType: 'krikbuzz',
+    live: 'https://github.com/grvd5678/krikbuzz-live',
+    github: 'https://github.com/grvd5678/krikbuzz-live',
   },
   {
     title: 'Enterprise FastMCP Server',
@@ -36,10 +36,10 @@ const projects = [
       'Pure ASGI Auth & Hybrid RRF RAG',
     ],
     tech: ['Python 3.11+', 'FastMCP', 'Pydantic v2', 'Redis 7', 'FalkorDB', 'Boto3', 'Next.js 16', 'React Flow', 'Docker', 'Nginx'],
-    domain: 'fastmcp-control-center.vercel.app',
-    live: 'https://github.com/grvd5678',
-    github: 'https://github.com/grvd5678',
-    previewType: 'fastmcp',
+    image: '/projects/mcp%20server.png',
+    domain: 'enterprise-mcp-server.vercel.app',
+    live: 'https://github.com/grvd5678/enterprise-mcp-server',
+    github: 'https://github.com/grvd5678/enterprise-mcp-server',
   },
   {
     title: 'NexusGraph',
@@ -57,7 +57,7 @@ const projects = [
     image: '/projects/nexusgraph.png',
     domain: 'nexusgraph-omega.vercel.app',
     live: 'https://nexusgraph-omega.vercel.app/',
-    github: 'https://github.com/grvd5678',
+    github: 'https://github.com/grvd5678/nexusgraph',
   },
   {
     title: 'FinPulse SaaS',
@@ -75,96 +75,9 @@ const projects = [
     image: '/projects/finpulse.png',
     domain: 'finpulse-saas-five.vercel.app',
     live: 'https://finpulse-saas-five.vercel.app/',
-    github: 'https://github.com/grvd5678',
-  },
-  {
-    title: 'ShopHub',
-    category: 'Systems',
-    typeLabel: 'REAL-TIME E-COMMERCE & REDIS PLATFORM',
-    badgeLabel: 'DISTRIBUTED PLATFORM',
-    desc: 'Production MERN e-commerce platform with 40+ RESTful endpoints, Docker multi-container orchestration (Mongo, Redis, API, Nginx), Socket.io group shopping, and sub-5ms Redis 7 cache-aside with automated GitHub Actions CI/CD.',
-    features: [
-      'Sub-5ms Redis 7 Cache-Aside',
-      'Socket.io Multiplayer Cart Sync',
-      'Stripe & Razorpay Webhooks',
-      'GitHub Actions CI/CD Pipeline',
-    ],
-    tech: ['React 18', 'Node.js', 'Express.js 5', 'Redis 7', 'MongoDB Atlas', 'Docker', 'Nginx'],
-    image: '/projects/shophub.png',
-    domain: 'ecommerce-frontend-l3zz.onrender.com',
-    live: 'https://ecommerce-frontend-l3zz.onrender.com/',
-    github: 'https://github.com/grvd5678/E-Commerce',
+    github: 'https://github.com/grvd5678/finpulse-saas',
   },
 ];
-
-const CustomProjectPreview = ({ type }) => {
-  if (type === 'krikbuzz') {
-    return (
-      <div className="w-full h-full bg-[#06080c] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#22d3ee] glow-dot" />
-            <span className="text-[11px] text-[#22d3ee] font-bold tracking-wider">WS /ws?matchId=IND-AUS&amp;since=142</span>
-          </div>
-          <span className="px-2 py-0.5 rounded bg-[#22d3ee]/10 text-[#22d3ee] text-[10px]">LIVE • 5 msgs/10s</span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2.5 my-auto py-3">
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-            <p className="text-[10px] text-gray-500">SCORE</p>
-            <p className="text-lg font-bold text-white mt-0.5">184/3</p>
-            <p className="text-[10px] text-[#22d3ee]">18.2 Overs</p>
-          </div>
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-            <p className="text-[10px] text-gray-500">SEQ REPLAY</p>
-            <p className="text-lg font-bold text-white mt-0.5">0 Dupes</p>
-            <p className="text-[10px] text-gray-400">Pub/Sub + DB</p>
-          </div>
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-            <p className="text-[10px] text-gray-500">GEMINI 2.5</p>
-            <p className="text-lg font-bold text-white mt-0.5">Grounded</p>
-            <p className="text-[10px] text-gray-400">Match Q&amp;A</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 text-[10px] text-gray-400 border-t border-white/[0.08] pt-2.5">
-          <Activity size={13} className="text-[#22d3ee]" />
-          <span>PWA Offline Scorecard + Web Push Alerts Active</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full h-full bg-[#06080c] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2">
-          <ShieldAlert size={14} className="text-[#22d3ee]" />
-          <span className="text-[11px] text-[#22d3ee] font-bold tracking-wider">FASTMCP • 13 ASYNC TOOLS (STDIO / SSE)</span>
-        </div>
-        <span className="px-2 py-0.5 rounded bg-[#22d3ee]/10 text-[#22d3ee] text-[10px]">&lt;5ms CACHE</span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2.5 my-auto py-3">
-        <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-          <p className="text-[10px] text-gray-500">AWS IAM AUDIT</p>
-          <p className="text-sm font-bold text-white mt-1">Boto3 + MITRE ATT&amp;CK</p>
-          <p className="text-[10px] text-[#22d3ee] mt-0.5">React Flow Graph</p>
-        </div>
-        <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-          <p className="text-[10px] text-gray-500">BLAST RADIUS</p>
-          <p className="text-sm font-bold text-white mt-1">FalkorDB + RRF RAG</p>
-          <p className="text-[10px] text-gray-400 mt-0.5">ASGI Bearer Auth</p>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between text-[10px] text-gray-400 border-t border-white/[0.08] pt-2.5">
-        <span>Lifespan Redis/HTTPX Pools</span>
-        <span className="text-[#22d3ee]">Pydantic v2 Validated</span>
-      </div>
-    </div>
-  );
-};
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -239,17 +152,13 @@ const Projects = () => {
                     <span className="text-[10px] font-mono text-[#22d3ee]">HTTPS</span>
                   </div>
 
-                  {/* Screenshot or Custom Telemetry Preview */}
+                  {/* Screenshot */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#050505] border border-white/[0.06]">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={`${project.title} preview`}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    ) : (
-                      <CustomProjectPreview type={project.previewType} />
-                    )}
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent" />
 
                     {/* Bottom-Right Type Badge */}
