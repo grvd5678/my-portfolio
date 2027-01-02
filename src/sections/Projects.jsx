@@ -18,7 +18,7 @@ const projects = [
       'PWA Offline Cache & Web Push',
     ],
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Node.js', 'Express 5', 'WebSockets (ws)', 'PostgreSQL', 'Drizzle ORM', 'Redis 7', 'Gemini AI'],
-    image: '/projects/krikbuzz.png',
+    image: '/projects/grvd5678-krikbuzz-live-diagram.png',
     domain: 'krikbuzz-live-alpha.vercel.app',
     live: 'https://krikbuzz-live-alpha.vercel.app/',
     github: 'https://github.com/grvd5678/krikbuzz-live',
@@ -36,7 +36,7 @@ const projects = [
       'Pure ASGI Auth & Hybrid RRF RAG',
     ],
     tech: ['Python 3.11+', 'FastMCP', 'Pydantic v2', 'Redis 7', 'FalkorDB', 'Boto3', 'Next.js 16', 'React Flow', 'Docker', 'Nginx'],
-    image: '/projects/mcp%20server.png',
+    image: '/projects/grvd5678-enterprise-mcp-server-diagram.png',
     domain: 'enterprise-mcp-server.vercel.app',
     live: 'https://enterprise-mcp-server.vercel.app/',
     github: 'https://github.com/grvd5678/enterprise-mcp-server',
@@ -54,7 +54,7 @@ const projects = [
       'Outage Blast Radius Mapping',
     ],
     tech: ['Python', 'FastAPI', 'Next.js 15', 'FalkorDB', 'Docker', 'Google Gemini API'],
-    image: '/projects/nexusgraph.png',
+    image: '/projects/grvd5678-nexusgraph-diagram.png',
     domain: 'nexusgraph-omega.vercel.app',
     live: 'https://nexusgraph-omega.vercel.app/',
     github: 'https://github.com/grvd5678/nexusgraph',
@@ -72,7 +72,7 @@ const projects = [
       'Immutable audit_logs Ledger',
     ],
     tech: ['Next.js 16', 'React 19', 'TypeScript', 'Neon PostgreSQL', 'Drizzle ORM', 'Clerk', 'Tailwind CSS v4'],
-    image: '/projects/finpulse.png',
+    image: '/projects/grvd5678-finpulse-saas-diagram.png',
     domain: 'finpulse-saas-five.vercel.app',
     live: 'https://finpulse-saas-five.vercel.app/',
     github: 'https://github.com/grvd5678/finpulse-saas',
@@ -157,7 +157,7 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={`${project.title} preview`}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent" />
 
