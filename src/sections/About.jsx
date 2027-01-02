@@ -78,13 +78,13 @@ const About = () => {
             </h3>
             <div className="space-y-3.5 text-sm text-gray-300 leading-relaxed font-light">
               <p>
-                I specialize in <strong className="text-white font-medium">Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI, Django)</strong>, with hands-on experience architecting distributed cloud applications, WebSocket collaboration engines, and multi-tenant SaaS platforms.
+                I specialize in <strong className="text-white font-medium">Next.js 16, React 19, TypeScript, Node.js, and Python (FastAPI)</strong>, with hands-on experience architecting distributed cloud applications, WebSocket collaboration engines, and multi-tenant SaaS platforms.
               </p>
               <p>
                 My engineering work spans <strong className="text-white font-medium">Krikbuzz Live</strong> (native <code className="text-[#22d3ee]">ws</code> WebSocket cricket hub with Redis sliding-window rate limiting &amp; Gemini 2.5 Flash), <strong className="text-white font-medium">Enterprise FastMCP Server</strong> (async 13-tool MCP server with Next.js 16 &amp; React Flow IAM/MITRE control center), <strong className="text-white font-medium">NexusGraph</strong> (FalkorDB &lt;1ms Cypher queries), and <strong className="text-white font-medium">FinPulse SaaS</strong> (serverless PostgreSQL &amp; Drizzle ORM).
               </p>
               <p>
-                I&apos;m also an active <strong className="text-white font-medium">Open Source Contributor</strong> with 8 merged PRs (including Flint, Clipy, District Social, Buttress &amp; Smart Link Intelligence), and an <strong className="text-white font-medium">AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai, Pune).
+                I&apos;m also an active <strong className="text-white font-medium">Open Source Contributor</strong> with 8 merged PRs (including Flint, Clipy, District Social, Buttress &amp; Smart Link Intelligence), and an <strong className="text-white font-medium">AWS Certified Cloud Practitioner (1000/1000)</strong> open to immediate relocation (Bengaluru, Noida, Mumbai, Pune, Hyderabad).
               </p>
             </div>
           </div>
